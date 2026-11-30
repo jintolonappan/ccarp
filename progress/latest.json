@@ -1,0 +1,267 @@
+{
+  "meta": {
+    "studioVersion": "2.0",
+    "blueprintDate": "2026-12-07",
+    "exportedAt": "2026-11-30T17:09:20.937Z",
+    "daysUntilExam": 7
+  },
+  "readinessSummary": {
+    "scaledScore": 260,
+    "passThreshold": 720,
+    "gapToPass": 460,
+    "examQuestionsAnswered": 3,
+    "examQuestionsTotal": 16,
+    "examAccuracyPct": 100,
+    "avgTimePerItemSec": 47,
+    "targetPaceSec": 103,
+    "overPaceCount": 0,
+    "flashcardsMastered": 4,
+    "flashcardsDue": 20,
+    "weakFlashcardsCount": 0,
+    "studyPlanPct": 18,
+    "topPriorityDomain": "D3: Integration (21%)"
+  },
+  "domainPerformance": [
+    {
+      "domainId": "D3",
+      "name": "Integration",
+      "weightPct": 21,
+      "questionsAnswered": 0,
+      "questionsTotal": 4,
+      "questionsCorrect": 0,
+      "accuracyPct": 0,
+      "avgTimeSec": 0,
+      "weightedPriorityGap": 21,
+      "weakCardsCount": 0,
+      "topMissedTraps": []
+    },
+    {
+      "domainId": "D4",
+      "name": "Evaluation, Testing & Optimization",
+      "weightPct": 17,
+      "questionsAnswered": 0,
+      "questionsTotal": 3,
+      "questionsCorrect": 0,
+      "accuracyPct": 0,
+      "avgTimeSec": 0,
+      "weightedPriorityGap": 17,
+      "weakCardsCount": 0,
+      "topMissedTraps": []
+    },
+    {
+      "domainId": "D5",
+      "name": "Governance, Safety & Risk Management",
+      "weightPct": 16,
+      "questionsAnswered": 0,
+      "questionsTotal": 2,
+      "questionsCorrect": 0,
+      "accuracyPct": 0,
+      "avgTimeSec": 0,
+      "weightedPriorityGap": 16,
+      "weakCardsCount": 0,
+      "topMissedTraps": []
+    },
+    {
+      "domainId": "D2",
+      "name": "Claude Models, Prompting & Context Engineering",
+      "weightPct": 13,
+      "questionsAnswered": 0,
+      "questionsTotal": 2,
+      "questionsCorrect": 0,
+      "accuracyPct": 0,
+      "avgTimeSec": 0,
+      "weightedPriorityGap": 13,
+      "weakCardsCount": 0,
+      "topMissedTraps": []
+    },
+    {
+      "domainId": "D7",
+      "name": "Developer Productivity & Operational Enablement",
+      "weightPct": 8,
+      "questionsAnswered": 0,
+      "questionsTotal": 1,
+      "questionsCorrect": 0,
+      "accuracyPct": 0,
+      "avgTimeSec": 0,
+      "weightedPriorityGap": 8,
+      "weakCardsCount": 0,
+      "topMissedTraps": []
+    },
+    {
+      "domainId": "D6",
+      "name": "Stakeholder Communication & Lifecycle Management",
+      "weightPct": 7,
+      "questionsAnswered": 0,
+      "questionsTotal": 1,
+      "questionsCorrect": 0,
+      "accuracyPct": 0,
+      "avgTimeSec": 0,
+      "weightedPriorityGap": 7,
+      "weakCardsCount": 0,
+      "topMissedTraps": []
+    },
+    {
+      "domainId": "D1",
+      "name": "Solution Design & Architecture",
+      "weightPct": 18,
+      "questionsAnswered": 3,
+      "questionsTotal": 3,
+      "questionsCorrect": 3,
+      "accuracyPct": 100,
+      "avgTimeSec": 47,
+      "weightedPriorityGap": 0,
+      "weakCardsCount": 0,
+      "topMissedTraps": []
+    }
+  ],
+  "missedOrFlaggedQuestions": [],
+  "weakFlashcards": [],
+  "studyPlanProgress": {
+    "completedTasks": 8,
+    "totalTasks": 44,
+    "daysCompleted": [
+      "Day 01 (Fri, Nov 27)",
+      "Day 02 (Sat, Nov 28)"
+    ],
+    "pendingTasksToday": [
+      "Read Domain 3 briefing: Transports, Discovery, Connections, Schemas",
+      "Trace Blueprint B: Agent Loop → Progressive Index → Connection Layer",
+      "Solve MCP scenarios (Q01, Q03)",
+      "Drill Domain 3 flashcards"
+    ]
+  },
+  "diagramExploration": {
+    "inspectedNodes": [
+      "A:surface",
+      "A:rt_messages",
+      "A:rt_sdk",
+      "A:rt_managed",
+      "A:subagents",
+      "A:chain",
+      "A:hitl",
+      "A:effects",
+      "A:ingress"
+    ],
+    "recalledNodes": [
+      "A:rt_messages",
+      "A:rt_sdk",
+      "A:rt_managed",
+      "A:hitl",
+      "A:ingress",
+      "A:surface",
+      "A:chain",
+      "A:subagents",
+      "A:effects"
+    ],
+    "reDrillNodes": []
+  },
+  "proctorHistory": [],
+  "rawState": {
+    "studioVersion": "2.0",
+    "tasks": {
+      "d1t1": true,
+      "d1t2": true,
+      "d1t3": true,
+      "d1t4": true,
+      "d2t1": true,
+      "d2t2": true,
+      "d2t3": true,
+      "d2t4": true
+    },
+    "activeDay": 2,
+    "examAnswers": {
+      "Q05": {
+        "chosen": "C",
+        "correct": true,
+        "timeSec": 38,
+        "overPace": false,
+        "flagged": false,
+        "mode": "guided",
+        "at": "2026-11-28T06:22:34.257Z"
+      },
+      "Q06": {
+        "chosen": "D",
+        "correct": true,
+        "timeSec": 39,
+        "overPace": false,
+        "flagged": false,
+        "mode": "guided",
+        "at": "2026-11-28T06:23:26.832Z"
+      },
+      "Q07": {
+        "chosen": "B",
+        "correct": true,
+        "timeSec": 63,
+        "overPace": false,
+        "flagged": false,
+        "mode": "guided",
+        "at": "2026-11-28T06:24:32.959Z"
+      }
+    },
+    "flags": {},
+    "cards": {
+      "FC06": {
+        "reps": 1,
+        "interval": 3,
+        "ease": 2.65,
+        "due": 1796106024805,
+        "lapses": 0,
+        "lastRating": 4,
+        "reviews": 1
+      },
+      "FC07": {
+        "reps": 1,
+        "interval": 3,
+        "ease": 2.65,
+        "due": 1796106059284,
+        "lapses": 0,
+        "lastRating": 4,
+        "reviews": 1
+      },
+      "FC08": {
+        "reps": 1,
+        "interval": 3,
+        "ease": 2.65,
+        "due": 1796106067651,
+        "lapses": 0,
+        "lastRating": 4,
+        "reviews": 1
+      },
+      "FC09": {
+        "reps": 1,
+        "interval": 3,
+        "ease": 2.65,
+        "due": 1796106080331,
+        "lapses": 0,
+        "lastRating": 4,
+        "reviews": 1
+      }
+    },
+    "inspectedNodes": [
+      "A:surface",
+      "A:rt_messages",
+      "A:rt_sdk",
+      "A:rt_managed",
+      "A:subagents",
+      "A:chain",
+      "A:hitl",
+      "A:effects",
+      "A:ingress"
+    ],
+    "recalledNodes": [
+      "A:rt_messages",
+      "A:rt_sdk",
+      "A:rt_managed",
+      "A:hitl",
+      "A:ingress",
+      "A:surface",
+      "A:chain",
+      "A:subagents",
+      "A:effects"
+    ],
+    "redrillNodes": [],
+    "proctorHistory": [],
+    "focusPreset": 75,
+    "createdAt": "2026-11-28T06:12:01.401Z"
+  }
+}

@@ -2771,6 +2771,20 @@ const DIAGRAMS = [
   renderPlan();
   renderDomains(); renderLab(); renderCards(); renderExam();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (UI.view === "lab") renderLab(); });
+  // First visit on a new device/browser: seed from the committed progress snapshot (progress/latest.json).
+  let hasLocal = false;
+  try { hasLocal = !!localStorage.getItem(LS_KEY); } catch (e) { /* storage unavailable */ }
+  if (!hasLocal && location.protocol !== "file:") {
+    fetch("progress/latest.json", { cache: "no-store" })
+      .then((r) => (r.ok ? r.text() : null))
+      .then((text) => {
+        if (!text) return;
+        try { if (localStorage.getItem(LS_KEY)) return; } catch (e) { /* ignore */ }
+        const res = importJSON(text);
+        if (res.ok) toast("Progress snapshot loaded · " + res.msg.replace(/^Restored: /, ""));
+      })
+      .catch(() => { /* offline or no snapshot */ });
+  }
   setInterval(tick, 500);
   setInterval(renderTop, 60000);
   window.addEventListener("beforeunload", () => { pauseExamClocks(); save(); });
