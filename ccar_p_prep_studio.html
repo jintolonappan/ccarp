@@ -2771,15 +2771,15 @@ const DIAGRAMS = [
   renderPlan();
   renderDomains(); renderLab(); renderCards(); renderExam();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (UI.view === "lab") renderLab(); });
-  // First visit on a new device/browser: seed from the committed progress snapshot (progress/latest.json).
-  let hasLocal = false;
-  try { hasLocal = !!localStorage.getItem(LS_KEY); } catch (e) { /* storage unavailable */ }
-  if (!hasLocal && location.protocol !== "file:") {
+  // No progress in this browser yet: seed from the committed progress snapshot (progress/latest.json).
+  const isPristine = () => !Object.keys(S.tasks).length && !Object.keys(S.examAnswers).length && !Object.keys(S.cards).length &&
+    !Object.keys(S.flags).length && !S.inspectedNodes.length && !S.recalledNodes.length && !S.proctorHistory.length;
+  if (isPristine() && location.protocol !== "file:") {
     fetch("progress/latest.json", { cache: "no-store" })
       .then((r) => (r.ok ? r.text() : null))
       .then((text) => {
         if (!text) return;
-        try { if (localStorage.getItem(LS_KEY)) return; } catch (e) { /* ignore */ }
+        if (!isPristine()) return;
         const res = importJSON(text);
         if (res.ok) toast("Progress snapshot loaded · " + res.msg.replace(/^Restored: /, ""));
       })
