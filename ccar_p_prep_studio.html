@@ -1834,7 +1834,37 @@ const DIAGRAMS = [
   /* ---------- derived stats ---------- */
   const blankCard = () => ({ reps: 0, interval: 0, ease: 2.5, due: 0, lapses: 0, lastRating: null, reviews: 0 });
   const cs = (id) => S.cards[id] || blankCard();
-  const isDue = (id) => cs(id).due <= Date.now();
+  /* Due = reviewed cards whose due time has passed, plus never-reviewed cards
+     from unlocked domains. A domain unlocks when a completed plan task covers it:
+     on focused days (Days 01-09) any completed task unlocks that day's domains;
+     on all-domain days (Synthesis, Exam Day) only the task's own studyTarget
+     domains count. Reviewing any card in a domain also unlocks it. */
+  function targetDomains(t) {
+    if (!isObj(t)) return [];
+    const out = Array.isArray(t.domainIds) ? t.domainIds.slice() : [];
+    if (t.domainFilter) out.push(t.domainFilter);
+    if (t.type === "flashcards") out.push(t.filter);
+    return out.filter((id) => DOM[id]);
+  }
+  function unlockedDomains() {
+    const open = new Set();
+    PLAN.forEach((d, di) => {
+      const days = (d.domains || []).filter((id) => DOM[id]);
+      const broad = days.length >= DOMAINS.length;
+      d.tasks.forEach((t, ti) => {
+        if (!S.tasks[taskId(di, ti)]) return;
+        (broad ? [] : days).concat(targetDomains(t.studyTarget)).forEach((id) => open.add(id));
+      });
+    });
+    Object.keys(S.cards).forEach((id) => { if (CARD[id]) open.add(CARD[id].domain); });
+    return open;
+  }
+  function dueCardIds() {
+    const now = Date.now(), open = unlockedDomains();
+    const overdue = CARDS.filter((c) => S.cards[c.id] && S.cards[c.id].due <= now).sort((a, b) => S.cards[a.id].due - S.cards[b.id].due);
+    const fresh = CARDS.filter((c) => !S.cards[c.id] && open.has(c.domain));
+    return overdue.concat(fresh).map((c) => c.id);
+  }
   const isWeak = (id) => { const c = cs(id); return c.lapses > 0 || c.lastRating === 1 || c.lastRating === 2; };
   const isMastered = (id) => { const c = cs(id); return c.lastRating >= 3 && c.interval >= 3; };
   const RATING_NAMES = { 1: "Again", 2: "Hard", 3: "Good", 4: "Easy" };
@@ -2249,9 +2279,9 @@ const DIAGRAMS = [
      VIEW 4 — Flashcards (SM-2)
      ===================================================================== */
   function filterCards(f) {
+    if (f === "DUE") return dueCardIds();
     let list = CARDS.slice();
-    if (f === "DUE") list = list.filter((c) => isDue(c.id)).sort((a, b) => cs(a.id).due - cs(b.id).due);
-    else if (f === "WEAK") list = list.filter((c) => isWeak(c.id)).sort((a, b) => cs(b.id).lapses - cs(a.id).lapses || cs(a.id).ease - cs(b.id).ease);
+    if (f === "WEAK") list = list.filter((c) => isWeak(c.id)).sort((a, b) => cs(b.id).lapses - cs(a.id).lapses || cs(a.id).ease - cs(b.id).ease);
     else if (f !== "ALL") list = list.filter((c) => c.domain === f);
     return list.map((c) => c.id);
   }
@@ -2287,7 +2317,7 @@ const DIAGRAMS = [
     };
     if (!F.queue.length || F.idx >= F.queue.length) {
       const empty = !F.queue.length;
-      stage.innerHTML = '<div class="fc-wrap"><div class="done-panel"><div class="eyebrow">' + esc(filterLabel(F.filter)) + "</div><h3>" + (empty ? "No cards in this queue" : "Queue complete · " + F.queue.length + " reviewed") + '</h3><p class="small">' + (F.filter === "WEAK" && empty ? "No weak or lapsed cards yet — rate honestly with <b>Again</b> when you miss one." : F.filter === "DUE" && empty ? "Nothing is due. Come back later or review the full deck." : "Choose another queue to keep drilling.") + '</p><div class="dlinks" style="justify-content:center"><button class="btn btn-ink" data-action="fc-filter" data-f="DUE">Due Now</button><button class="btn" data-action="fc-filter" data-f="WEAK">Weak / Lapsed</button><button class="btn" data-action="fc-filter" data-f="ALL">All 24</button>' + (!empty ? '<button class="btn" data-action="fc-restart">Restart this queue</button>' : "") + "</div></div>" + side(null) + "</div>";
+      stage.innerHTML = '<div class="fc-wrap"><div class="done-panel"><div class="eyebrow">' + esc(filterLabel(F.filter)) + "</div><h3>" + (empty ? "No cards in this queue" : "Queue complete · " + F.queue.length + " reviewed") + '</h3><p class="small">' + (F.filter === "WEAK" && empty ? "No weak or lapsed cards yet — rate honestly with <b>Again</b> when you miss one." : F.filter === "DUE" && empty ? (unlockedDomains().size ? "Nothing is due. Come back later or review the full deck." : "Nothing unlocked yet. Finish a study-plan day first and its cards will show up here.") : "Choose another queue to keep drilling.") + '</p><div class="dlinks" style="justify-content:center"><button class="btn btn-ink" data-action="fc-filter" data-f="DUE">Due Now</button><button class="btn" data-action="fc-filter" data-f="WEAK">Weak / Lapsed</button><button class="btn" data-action="fc-filter" data-f="ALL">All 24</button>' + (!empty ? '<button class="btn" data-action="fc-restart">Restart this queue</button>' : "") + "</div></div>" + side(null) + "</div>";
       return;
     }
     const c = CARD[F.queue[F.idx]], dm = DOM[c.domain], st = cs(c.id);
@@ -2502,7 +2532,7 @@ const DIAGRAMS = [
         examAccuracyPct: answers.length ? Math.round((correct / answers.length) * 100) : 0,
         avgTimePerItemSec: times.length ? Math.round(times.reduce((a, b) => a + b, 0) / times.length) : 0,
         targetPaceSec: EXAM.pace, overPaceCount: answers.filter(([, a]) => a.overPace).length,
-        flashcardsMastered: CARDS.filter((c) => isMastered(c.id)).length, flashcardsDue: CARDS.filter((c) => isDue(c.id)).length,
+        flashcardsMastered: CARDS.filter((c) => isMastered(c.id)).length, flashcardsDue: dueCardIds().length,
         weakFlashcardsCount: weak.length, studyPlanPct: Math.round((countDone() / TOTAL_TASKS) * 100),
         topPriorityDomain: top.d.id + ": " + top.d.short + " (" + top.d.weight + "%)"
       },
