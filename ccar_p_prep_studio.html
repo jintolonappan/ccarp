@@ -160,6 +160,38 @@ main{max-width:1480px;margin:0 auto;padding:28px 32px 80px}
 .btn-study.rust:hover{background:var(--rust);color:#fff}
 .btn-study[data-tip]:hover::after,.btn-study[data-tip]:focus-visible::after{content:attr(data-tip);position:absolute;right:0;bottom:calc(100% + 8px);background:var(--ink);color:var(--paper);font:500 11px/1.3 var(--mono);padding:7px 9px;white-space:nowrap;z-index:20;pointer-events:none;box-shadow:0 6px 18px rgba(0,0,0,.18)}
 .dd-foot{display:flex;justify-content:space-between;margin-top:26px}
+/* day visual cues */
+.today-pill{display:inline-block;margin-left:6px;font:700 9.5px var(--mono);letter-spacing:.08em;background:var(--rust);color:#fff;padding:2px 6px;vertical-align:1px}
+.kind{display:inline-block;font:700 9px/1 var(--mono);letter-spacing:.08em;padding:3px 5px;margin-right:8px;border:1px solid var(--k);color:var(--k);background:var(--panel);vertical-align:2px}
+.task-items{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.ichip{font:600 10.5px var(--mono);padding:2px 7px;border:1px solid var(--c,var(--rule-2,var(--rule)));color:var(--c,var(--ink-2));background:var(--panel);white-space:nowrap}
+.ichip.hot{border-color:var(--rust);color:var(--rust);background:var(--rust-soft)}
+.qchip{display:inline-flex;align-items:baseline;gap:5px;font:700 11px var(--mono);padding:2px 8px;border:1.5px dashed var(--ink-2);color:var(--ink);background:var(--panel);white-space:nowrap}
+.qchip small{font-weight:500;font-size:9.5px;color:var(--ink-3)}
+.qchip.ok{border:1.5px solid var(--moss);background:var(--moss-soft);color:var(--moss)}
+.qchip.bad{border:1.5px solid var(--rust);background:var(--rust-soft);color:var(--rust)}
+button.qchip:hover{border-style:solid;background:var(--ink);color:var(--paper)}
+button.qchip:hover small{color:var(--paper)}
+.task.next{background:var(--cobalt-soft);box-shadow:inset 4px 0 0 var(--cobalt)}
+.task.next:hover{background:var(--cobalt-soft)}
+.next-tag{display:inline-block;margin-left:10px;font:700 9px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;background:var(--cobalt);color:#fff;padding:3px 6px;vertical-align:2px}
+.task.done .kind,.task.done .task-items{opacity:.55}
+.needs{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));border:1.5px solid var(--ink);background:var(--panel)}
+.need{display:flex;flex-direction:column;gap:7px;padding:12px 14px;text-align:left;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);margin:0 -1px -1px 0;transition:background .12s}
+.need:hover{background:var(--panel-2)}
+.need-h{font:600 12.5px var(--sans);display:flex;align-items:center}
+.need-chips{display:flex;flex-wrap:wrap;gap:5px}
+.need-sub{font:400 11px/1.35 var(--mono);color:var(--ink-3)}
+.extra{display:block;width:100%;margin-top:8px;padding:9px 14px;text-align:left;border:1px dashed var(--ink-3);font:500 12px var(--mono);color:var(--ink-2);background:transparent}
+.extra b{color:var(--ink);text-transform:uppercase;font-size:10.5px;letter-spacing:.08em}
+.extra:hover{border-style:solid;border-color:var(--ink);color:var(--ink);background:var(--panel)}
+.setbar{display:flex;align-items:center;flex-wrap:wrap;gap:10px 14px;padding:10px 14px;margin-bottom:12px;border:1.5px solid var(--rust);background:var(--rust-soft)}
+.setbar.complete{border-color:var(--moss);background:var(--moss-soft)}
+.setbar-eyebrow{font:700 10px var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--rust)}
+.setbar.complete .setbar-eyebrow{color:var(--moss)}
+.setbar-text{font-weight:600;font-size:13px}
+.setbar-chips{display:inline-flex;gap:5px;flex-wrap:wrap}
+.setbar .btn{margin-left:auto;height:30px}
 .foot-note{margin-top:12px;font:400 11px var(--mono);color:var(--ink-3);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .foot-note b{color:var(--moss);font-weight:600}
 .foot-note b.bad{color:var(--rust)}
@@ -515,6 +547,9 @@ details.preview pre{margin:0;max-height:320px;overflow:auto;padding:12px 14px;fo
   .dbody{padding:2px 16px 18px}
   .dhead{grid-template-columns:52px 1fr auto 30px}
   .dweight{display:none}
+  .task{grid-template-columns:24px 1fr auto;gap:10px}
+  .task .dur{display:none}
+  .day-detail{padding:20px 16px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -833,7 +868,7 @@ const PLAN = [
       { title: "Read Domain 1 briefing: Delegation, Patterns, Surfaces & Runtimes", dur: 30, studyTarget: { type: "domain", domainIds: ["D1"], highlightSkills: ["1.1", "1.3", "1.6"] } },
       { title: "Trace Blueprint A signal flow: Ingress → Surface → Runtime", dur: 20, studyTarget: { type: "schematic", diagramId: "A", signalFlow: true, blindRecall: false, nodeId: "surface" } },
       { title: "Drill Domain 1 flashcards", dur: 15, studyTarget: { type: "flashcards", filter: "D1" } },
-      { title: "Solve Domain 1 scenarios (Q05, Q17, Q20)", dur: 25, studyTarget: { type: "exam", mode: "guided", domainFilter: "D1", questionId: "Q05" } }
+      { title: "Solve 3 scenarios: delegation, patterns & surfaces", dur: 25, studyTarget: { type: "exam", mode: "guided", domainFilter: "D1", questionId: "Q05", questionIds: ["Q05", "Q17", "Q20"] } }
     ] },
   { day: 2, date: "2026-11-28", label: "Sat, Nov 28", domains: ["D1"], short: "Architecture Review & Value",
     title: "End-to-End Evaluation, Subagent Decomposition & Value-Based Decisions", focus: "Domain 1 · 18% · Skills 1.2, 1.4, 1.5",
@@ -846,7 +881,7 @@ const PLAN = [
     tasks: [
       { title: "Read Domain 1 briefing: Architecture Review, Decomposition & Value", dur: 30, studyTarget: { type: "domain", domainIds: ["D1"], highlightSkills: ["1.2", "1.4", "1.5"] } },
       { title: "Blind Recall drill: Blueprint A component names", dur: 20, studyTarget: { type: "schematic", diagramId: "A", signalFlow: false, blindRecall: true } },
-      { title: "Solve the subagent fan-out scenario (Q07)", dur: 15, studyTarget: { type: "exam", mode: "guided", domainFilter: "D1", questionId: "Q07" } },
+      { title: "Solve 1 scenario: subagent fan-out", dur: 15, studyTarget: { type: "exam", mode: "guided", domainFilter: "D1", questionId: "Q07", questionIds: ["Q07"] } },
       { title: "Inspect the Scoped Sub-Agents node", dur: 15, studyTarget: { type: "schematic", diagramId: "A", signalFlow: true, blindRecall: false, nodeId: "subagents" } }
     ] },
   { day: 3, date: "2026-11-29", label: "Sun, Nov 29", domains: ["D2"], short: "Tiers, Prompts, Cache & Effort",
@@ -860,7 +895,7 @@ const PLAN = [
     tasks: [
       { title: "Read Domain 2 briefing: all six skills", dur: 30, studyTarget: { type: "domain", domainIds: ["D2"], highlightSkills: ["2.1", "2.2", "2.3", "2.4", "2.5", "2.6"] } },
       { title: "Trace Blueprint C: BP-1 static prefix → dynamic turns", dur: 20, studyTarget: { type: "schematic", diagramId: "C", signalFlow: true, blindRecall: false, nodeId: "bp1" } },
-      { title: "Solve cache and prompt scenarios (Q08, Q65)", dur: 25, studyTarget: { type: "exam", mode: "guided", domainFilter: "D2", questionId: "Q08" } },
+      { title: "Solve 2 scenarios: caching & prompt diagnosis", dur: 25, studyTarget: { type: "exam", mode: "guided", domainFilter: "D2", questionId: "Q08", questionIds: ["Q08", "Q65"] } },
       { title: "Drill Domain 2 flashcards", dur: 15, studyTarget: { type: "flashcards", filter: "D2" } }
     ] },
   { day: 4, date: "2026-11-30", label: "Mon, Nov 30", domains: ["D3"], short: "Tools, Auth & Connections",
@@ -874,7 +909,7 @@ const PLAN = [
     tasks: [
       { title: "Read Domain 3 briefing: Tools, Auth, Connections & Discovery", dur: 30, studyTarget: { type: "domain", domainIds: ["D3"], highlightSkills: ["3.1", "3.2", "3.6", "3.7"] } },
       { title: "Trace Blueprint B: Agent Loop → Progressive Index → Connection Layer", dur: 20, studyTarget: { type: "schematic", diagramId: "B", signalFlow: true, blindRecall: false, nodeId: "index" } },
-      { title: "Solve tool and connection scenarios (Q01, Q36, Q23)", dur: 25, studyTarget: { type: "exam", mode: "guided", domainFilter: "D3", questionId: "Q01" } },
+      { title: "Solve 3 scenarios: tools, connections & auth", dur: 25, studyTarget: { type: "exam", mode: "guided", domainFilter: "D3", questionId: "Q01", questionIds: ["Q01", "Q36", "Q23"] } },
       { title: "Drill Domain 3 flashcards", dur: 15, studyTarget: { type: "flashcards", filter: "D3" } }
     ] },
   { day: 5, date: "2026-12-01", label: "Tue, Dec 1", domains: ["D3"], short: "Performance, Retrieval & Reliability",
@@ -888,7 +923,7 @@ const PLAN = [
     tasks: [
       { title: "Read Domain 3 briefing: Performance, Monitoring, Retrieval & Reliability", dur: 30, studyTarget: { type: "domain", domainIds: ["D3"], highlightSkills: ["3.3", "3.4", "3.5", "3.8"] } },
       { title: "Inspect Reliability Mesh + Idempotency Store", dur: 20, studyTarget: { type: "schematic", diagramId: "B", signalFlow: true, blindRecall: false, nodeId: "idem" } },
-      { title: "Solve reliability and retrieval scenarios (Q02, Q68)", dur: 25, studyTarget: { type: "exam", mode: "guided", domainFilter: "D3", questionId: "Q02" } },
+      { title: "Solve 2 scenarios: reliability & retrieval", dur: 25, studyTarget: { type: "exam", mode: "guided", domainFilter: "D3", questionId: "Q02", questionIds: ["Q02", "Q68"] } },
       { title: "Midpoint diagnostic: export JSON & run AI gap analysis", dur: 15, studyTarget: { type: "telemetry" } }
     ] },
   { day: 6, date: "2026-12-02", label: "Wed, Dec 2", domains: ["D4"], short: "Coverage, Judges & Trials",
@@ -901,7 +936,7 @@ const PLAN = [
     ],
     tasks: [
       { title: "Read Domain 4 briefing: Coverage, Business Evals, Judges, Trials", dur: 30, studyTarget: { type: "domain", domainIds: ["D4"], highlightSkills: ["4.1", "4.2", "4.3", "4.4"] } },
-      { title: "Solve judge-bias & pass^k scenarios (Q10, Q11)", dur: 25, studyTarget: { type: "exam", mode: "guided", domainFilter: "D4", questionId: "Q10" } },
+      { title: "Solve 2 scenarios: judge bias & pass^k", dur: 25, studyTarget: { type: "exam", mode: "guided", domainFilter: "D4", questionId: "Q10", questionIds: ["Q10", "Q11"] } },
       { title: "Drill Domain 4 flashcards", dur: 15, studyTarget: { type: "flashcards", filter: "D4" } },
       { title: "Blind Recall drill: Blueprint B (Integration)", dur: 20, studyTarget: { type: "schematic", diagramId: "B", signalFlow: false, blindRecall: true } }
     ] },
@@ -915,7 +950,7 @@ const PLAN = [
     tasks: [
       { title: "Read Domain 4 briefing: Root Cause, Cost, Migration", dur: 30, studyTarget: { type: "domain", domainIds: ["D4"], highlightSkills: ["4.5", "4.6", "4.7"] } },
       { title: "Inspect Blueprint C: Cache & Eval Ops node", dur: 15, studyTarget: { type: "schematic", diagramId: "C", signalFlow: true, blindRecall: false, nodeId: "evalops" } },
-      { title: "Solve root-cause and migration scenarios (Q41, Q12)", dur: 25, studyTarget: { type: "exam", mode: "guided", domainFilter: "D4", questionId: "Q41" } },
+      { title: "Solve 2 scenarios: root cause & migration", dur: 25, studyTarget: { type: "exam", mode: "guided", domainFilter: "D4", questionId: "Q41", questionIds: ["Q41", "Q12"] } },
       { title: "Review weak / lapsed flashcards", dur: 15, studyTarget: { type: "flashcards", filter: "WEAK" } }
     ] },
   { day: 8, date: "2026-12-04", label: "Fri, Dec 4", domains: ["D5"], short: "Guardrails, Injection, HITL & Bias",
@@ -929,7 +964,7 @@ const PLAN = [
     tasks: [
       { title: "Read Domain 5 briefing: all six governance skills", dur: 30, studyTarget: { type: "domain", domainIds: ["D5"], highlightSkills: ["5.1", "5.2", "5.3", "5.4", "5.5", "5.6"] } },
       { title: "Trace Blueprint D: untrusted vectors → trust boundary", dur: 20, studyTarget: { type: "schematic", diagramId: "D", signalFlow: true, blindRecall: false, nodeId: "rag" } },
-      { title: "Solve injection & HITL scenarios (Q13, Q06)", dur: 25, studyTarget: { type: "exam", mode: "guided", domainFilter: "D5", questionId: "Q13" } },
+      { title: "Solve 2 scenarios: injection & human-in-the-loop", dur: 25, studyTarget: { type: "exam", mode: "guided", domainFilter: "D5", questionId: "Q13", questionIds: ["Q13", "Q06"] } },
       { title: "Drill Domain 5 flashcards", dur: 15, studyTarget: { type: "flashcards", filter: "D5" } }
     ] },
   { day: 9, date: "2026-12-05", label: "Sat, Dec 5", domains: ["D7", "D6"], short: "Claude Code, SLAs, ADRs & Handoffs",
@@ -942,9 +977,9 @@ const PLAN = [
     ],
     tasks: [
       { title: "Read Domains 7 & 6 briefings", dur: 30, studyTarget: { type: "domain", domainIds: ["D7", "D6"], highlightSkills: ["7.1", "7.2", "7.3", "6.1", "6.2", "6.3"] } },
-      { title: "Solve the managed-settings scenario (Q15)", dur: 15, studyTarget: { type: "exam", mode: "guided", domainFilter: "D7", questionId: "Q15" } },
+      { title: "Solve 1 scenario: managed settings", dur: 15, studyTarget: { type: "exam", mode: "guided", domainFilter: "D7", questionId: "Q15", questionIds: ["Q15"] } },
       { title: "Inspect Blueprint D: Audit & Day-2 Ops node", dur: 15, studyTarget: { type: "schematic", diagramId: "D", signalFlow: true, blindRecall: false, nodeId: "audit" } },
-      { title: "Solve the SLA audit scenario (Q16)", dur: 15, studyTarget: { type: "exam", mode: "guided", domainFilter: "D6", questionId: "Q16" } }
+      { title: "Solve 1 scenario: SLA audit", dur: 15, studyTarget: { type: "exam", mode: "guided", domainFilter: "D6", questionId: "Q16", questionIds: ["Q16"] } }
     ] },
   { day: 10, date: "2026-12-06", label: "Sun, Dec 6", domains: ["D1", "D2", "D3", "D4", "D5", "D6", "D7"], short: "Synthesis & Simulation",
     title: "Full Synthesis & Timed Proctored Simulation", focus: "All domains · 1m 43s per item",
@@ -963,16 +998,16 @@ const PLAN = [
   { day: 11, date: "2026-12-07", label: "Mon, Dec 7", domains: ["D1", "D2", "D3", "D4", "D5", "D6", "D7"], short: "Exam Day", exam: true,
     title: "Exam Day — Pacing Checkpoints & Calm Execution", focus: "70 items · 120 minutes · pass 720 / 1,000",
     briefing: [
-      "<b>Checkpoints:</b> Q18 by 30 min, Q35 by 60 min, Q53 by 90 min, Q70 by 120 min.",
+      "<b>Checkpoints:</b> item 18 by 30 min, item 35 by 60 min, item 53 by 90 min, item 70 by 120 min.",
       "<b>60 scored + 10 unmarked trial items</b> are indistinguishable — treat every item as scored.",
       "<b>No new material today.</b> Weak cards, highest-weight decision rules, then rest.",
-      "<b>Flag, don’t stall.</b> Return to flagged items only after Q70."
+      "<b>Flag, don’t stall.</b> Return to flagged items only after item 70."
     ],
     tasks: [
       { title: "Review the exam-room pacing card", dur: 10, studyTarget: { type: "protocol", panel: "exam-day-card" } },
       { title: "Warm-up: weak / lapsed flashcards only", dur: 15, studyTarget: { type: "flashcards", filter: "WEAK" } },
       { title: "Skim Domain 3 decision rules (21% — highest weight)", dur: 10, studyTarget: { type: "domain", domainIds: ["D3"], highlightSkills: ["3.3", "3.6", "3.8"] } },
-      { title: "Sit the exam: hit Q18@30m · Q35@60m · Q53@90m · Q70@120m", dur: 120, studyTarget: { type: "protocol", panel: "exam-day-card" } }
+      { title: "Sit the exam: item 18 by 30m · 35 by 60m · 53 by 90m · 70 by 120m", dur: 120, studyTarget: { type: "protocol", panel: "exam-day-card" } }
     ] }
 ];
 
@@ -3972,7 +4007,7 @@ const DIAGRAMS = [
     domain: { search: "", sort: "weight", expanded: new Set(["D3"]), highlight: [] },
     lab: { diagram: "A", signal: true, blind: false, node: null, revealed: false },
     fc: { filter: "ALL", queue: [], idx: 0, flipped: false },
-    exam: { mode: "guided", filter: "ALL", qid: "Q01", selected: null, start: null, qTime: {} },
+    exam: { mode: "guided", filter: "ALL", qid: "Q01", selected: null, start: null, qTime: {}, set: null, setLabel: "" },
     proctor: null,
     focus: { remaining: S.focusPreset * 60, running: false, endAt: 0 },
     resetArmed: false,
@@ -4057,6 +4092,7 @@ const DIAGRAMS = [
       case "schematic": return !!DIAG[t.diagramId] && (!t.nodeId || DIAG[t.diagramId].nodes.some((n) => n.id === t.nodeId));
       case "flashcards": return FILTERS.includes(t.filter);
       case "exam":
+        if (t.mode === "guided" && t.questionIds !== undefined) return Array.isArray(t.questionIds) && t.questionIds.length > 0 && t.questionIds.every((id) => Q[id]);
         if (t.mode === "guided") return !!Q[t.questionId] && (!t.domainFilter || t.domainFilter === "ALL" || (DOM[t.domainFilter] && Q[t.questionId].domain === t.domainFilter));
         return t.mode === "proctored";
       case "telemetry": return true;
@@ -4073,7 +4109,7 @@ const DIAGRAMS = [
         return "Opens Architecture Lab → Blueprint " + t.diagramId + (n ? " · " + n.label : "") + (t.blindRecall ? " (Blind Recall ON)" : "") + (t.signalFlow ? " · Signal Flow" : "");
       }
       case "flashcards": return "Opens Flashcards → " + filterLabel(t.filter);
-      case "exam": return t.mode === "guided" ? "Opens Practice Exam → " + t.questionId + " (Guided)" : "Opens Practice Exam → Proctored Simulation (Sprint " + mmss(formTotal("sprint")) + " · Full-length " + mmss(formTotal("full")) + ")";
+      case "exam": return t.mode === "guided" ? "Opens Practice Exam → " + (t.questionIds ? "only " + t.questionIds.join(" · ") : t.questionId) + " (Guided)" : "Opens Practice Exam → Proctored Simulation (Sprint " + mmss(formTotal("sprint")) + " · Full-length " + mmss(formTotal("full")) + ")";
       case "telemetry": return "Opens Export / Sync JSON diagnostics";
       case "protocol": return "Opens Exam Day quick-reference card";
       default: return "";
@@ -4089,7 +4125,7 @@ const DIAGRAMS = [
     } else {
       UI.returnCtx = null;
     }
-    route(t);
+    route(t.type === "exam" && t.questionIds ? Object.assign({}, t, { setLabel: dayTag(di) + " · Task " + (ti + 1) }) : t);
   }
 
   function route(t) {
@@ -4121,7 +4157,14 @@ const DIAGRAMS = [
         break;
       case "exam":
         pauseExamClocks();
-        if (t.mode === "guided") {
+        if (t.mode === "guided" && t.questionIds) {
+          UI.exam.mode = "guided";
+          UI.exam.set = t.questionIds.slice();
+          UI.exam.setLabel = t.setLabel || "Task set";
+          UI.exam.filter = "TASK";
+          UI.exam.qid = t.questionIds.find((id) => !S.examAnswers[id]) || t.questionIds[0];
+          UI.exam.selected = null;
+        } else if (t.mode === "guided") {
           UI.exam.mode = "guided";
           UI.exam.filter = t.domainFilter || "ALL";
           if (UI.exam.filter !== "ALL" && Q[t.questionId].domain !== UI.exam.filter) UI.exam.filter = "ALL";
@@ -4167,7 +4210,8 @@ const DIAGRAMS = [
     if (!ctx || UI.view === "plan") { el.hidden = true; el.innerHTML = ""; return; }
     const done = !!S.tasks[taskId(ctx.di, ctx.ti)];
     el.hidden = false;
-    el.innerHTML = '<div class="rs-inner"><span class="rs-eyebrow">From checklist</span><span class="rs-label">' + esc(ctx.label) + (done ? " · ✓ done" : "") + '</span><span class="spacer"></span>' +
+    const tq = PLAN[ctx.di].tasks[ctx.ti].studyTarget.questionIds;
+    el.innerHTML = '<div class="rs-inner"><span class="rs-eyebrow">From checklist</span><span class="rs-label">' + esc(ctx.label) + (done ? " · ✓ done" : "") + '</span>' + (tq ? '<span class="setbar-chips">' + tq.map((id) => qChip(id)).join("") + "</span>" : "") + '<span class="spacer"></span>' +
       '<button class="btn btn-ink" data-action="rs-done">✓ Mark Done &amp; Return</button>' +
       '<button class="btn btn-cobalt" data-action="rs-back">← Back to ' + dayTag(ctx.di) + "</button>" +
       '<button class="rs-x" data-action="rs-dismiss" aria-label="Dismiss" title="Dismiss">✕</button></div>';
@@ -4202,18 +4246,20 @@ const DIAGRAMS = [
     const dn = d.tasks.filter((t, ti) => S.tasks[taskId(di, ti)]).length;
     const mins = d.tasks.reduce((a, t) => a + t.dur, 0);
     const chips = d.domains.length === 7 ? '<span class="chip">All 7 domains · 100%</span>' : d.domains.map((id) => '<span class="chip" style="--c:' + DOM[id].color + '">' + id + " · " + DOM[id].weight + "%</span>").join("");
+    const nextTi = d.tasks.findIndex((t, ti) => !S.tasks[taskId(di, ti)]);
     const rows = d.tasks.map((t, ti) => {
       const id = taskId(di, ti), isDone = !!S.tasks[id], tip = describeTarget(t.studyTarget);
       const rust = t.studyTarget.type === "exam" || t.studyTarget.type === "telemetry";
-      return '<div class="task' + (isDone ? " done" : "") + '" data-action="toggle-task" data-day="' + di + '" data-task="' + ti + '">' +
+      const k = taskKind(t.studyTarget);
+      return '<div class="task' + (isDone ? " done" : "") + (ti === nextTi ? " next" : "") + '" data-action="toggle-task" data-day="' + di + '" data-task="' + ti + '">' +
         '<button class="cb" data-action="toggle-task" data-day="' + di + '" data-task="' + ti + '" role="checkbox" aria-checked="' + isDone + '" aria-label="Mark task ' + (ti + 1) + ' complete"></button>' +
-        '<span class="task-text"><span class="task-title"><span class="task-num">T' + (ti + 1) + "</span>" + esc(t.title) + '</span><span class="task-sub">' + esc(tip) + "</span></span>" +
+        '<span class="task-text"><span class="task-title"><span class="task-num">T' + (ti + 1) + '</span><span class="kind" style="--k:' + k.c + '">' + k.label + "</span>" + esc(t.title) + (ti === nextTi ? '<span class="next-tag">Next up</span>' : "") + '</span><span class="task-items">' + taskItems(t.studyTarget, di, ti) + "</span></span>" +
         '<span class="dur">' + t.dur + "m</span>" +
         '<button class="btn-study' + (rust ? " rust" : "") + '" data-action="study" data-day="' + di + '" data-task="' + ti + '" data-tip="' + esc(tip) + '" aria-label="Study: ' + esc(tip) + '">Study</button></div>';
     }).join("");
     $("#dayDetail").innerHTML =
-      '<div class="dd-head"><div class="eyebrow">' + dayTag(di) + " · " + d.label + ", 2026" + (d.exam ? " · Exam Day" : "") + '</div><div class="chips">' + chips + "</div></div>" +
-      '<h2 class="dd-title">' + esc(d.title) + '</h2><p class="dd-focus">' + esc(d.focus) + "</p>" +
+      '<div class="dd-head"><div class="eyebrow">' + dayTag(di) + " · " + d.label + ", 2026" + (d.exam ? " · Exam Day" : "") + (d.date === today ? ' <span class="today-pill">Today</span>' : "") + '</div><div class="chips">' + chips + "</div></div>" +
+      '<h2 class="dd-title">' + esc(d.title) + '</h2><p class="dd-focus">' + esc(d.focus) + "</p>" + needsPanel(di) +
       '<div class="sec-label">High-Yield Briefing</div><ol class="brief">' + d.briefing.map((b, i) => '<li data-n="' + pad2(i + 1) + '">' + fmt(b).replace(/&lt;b&gt;/g, "<b>").replace(/&lt;\/b&gt;/g, "</b>") + "</li>").join("") + "</ol>" +
       '<div class="sec-row"><div class="sec-label">Checklist</div><span class="small">' + dn + "/" + d.tasks.length + " done · " + mins + " min</span></div>" +
       '<div class="tasks">' + rows + "</div>" +
@@ -4225,12 +4271,58 @@ const DIAGRAMS = [
     $("#linkAudit").innerHTML = "<span>Checklist deep links verified: <b" + (bad.length ? ' class="bad"' : "") + ">" + (TOTAL_TASKS - bad.length) + " / " + TOTAL_TASKS + "</b>" + (bad.length ? " — unresolved: " + esc(bad.join(", ")) : "") + "</span><span>Progress autosaves to this browser · Export / Sync JSON to back up or move devices</span>";
   }
 
+  /* ----- day visual cues: what this day needs ----- */
+  function taskKind(t) {
+    switch (t.type) {
+      case "domain": return { label: "READ", c: "var(--cobalt)" };
+      case "schematic": return t.blindRecall ? { label: "RECALL", c: "var(--amber)" } : { label: "TRACE", c: "var(--amber)" };
+      case "flashcards": return { label: "DRILL", c: "var(--moss)" };
+      case "exam": return t.mode === "guided" ? { label: "SOLVE", c: "var(--rust)" } : { label: "SIMULATE", c: "var(--rust)" };
+      case "telemetry": return { label: "EXPORT", c: "var(--ink-3)" };
+      default: return { label: "PROTOCOL", c: "var(--ink)" };
+    }
+  }
+  function cardCounts(f) {
+    const due = new Set(dueCardIds());
+    const ids = f === "DUE" ? [...due] : filterCards(f);
+    return { total: ids.length, due: ids.filter((id) => due.has(id)).length };
+  }
+  function taskItems(t, di, ti) {
+    switch (t.type) {
+      case "exam":
+        if (t.questionIds) return t.questionIds.map((id) => '<button class="qchip ' + qStatus(id) + '" data-action="study-q" data-day="' + di + '" data-task="' + ti + '" data-q="' + id + '" title="Open ' + id + " · Skill " + Q[id].skill + " · " + esc(SKILL[Q[id].skill].name) + '">' + (qStatus(id) === "ok" ? "✓ " : qStatus(id) === "bad" ? "✗ " : "") + id + '<small>' + Q[id].skill + "</small></button>").join("");
+        return '<span class="ichip">' + FORMS.full.n + " items · " + mmss(formTotal("full")) + " · or Sprint " + FORMS.sprint.n + "</span>";
+      case "domain": return t.domainIds.map((d) => '<span class="ichip" style="--c:' + DOM[d].color + '">' + d + "</span>").join("") + (t.highlightSkills || []).map((sk) => '<span class="ichip sk" style="--c:' + DOM[SKILL[sk].domain].color + '" title="' + esc(SKILL[sk].name) + '">' + sk + "</span>").join("");
+      case "schematic": { const nd = t.nodeId ? nodeOf(t.diagramId, t.nodeId) : null; return '<span class="ichip">Blueprint ' + t.diagramId + (nd ? " · " + esc(nd.label) : "") + "</span>" + (t.blindRecall ? '<span class="ichip">Blind recall</span>' : ""); }
+      case "flashcards": { const c = cardCounts(t.filter); return '<span class="ichip' + (c.due ? " hot" : "") + '">' + c.due + " due</span>" + '<span class="ichip">' + c.total + " card" + (c.total === 1 ? "" : "s") + " · " + esc(filterLabel(t.filter)) + "</span>"; }
+      case "telemetry": return '<span class="ichip">Export / Sync JSON</span>';
+      default: return '<span class="ichip">Exam-room card</span>';
+    }
+  }
+  function daySkills(d) { const out = []; d.tasks.forEach((t) => (t.studyTarget.type === "domain" ? t.studyTarget.highlightSkills || [] : []).forEach((s) => { if (!out.includes(s)) out.push(s); })); return out; }
+  function dayQuestions(d) { const out = []; d.tasks.forEach((t) => (t.studyTarget.questionIds || []).forEach((q) => { if (!out.includes(q)) out.push(q); })); return out; }
+  function extraIds(d) { const sk = daySkills(d), req = dayQuestions(d); return BANK.filter((q) => sk.includes(q.skill) && !req.includes(q.id) && !isMulti(q)).map((q) => q.id); }
+  function needsPanel(di) {
+    const d = PLAN[di], sk = daySkills(d), qs = dayQuestions(d), extra = extraIds(d);
+    const ti = (type) => d.tasks.findIndex((t) => t.studyTarget.type === type);
+    const tiles = [];
+    if (sk.length) tiles.push('<button class="need" data-action="study" data-day="' + di + '" data-task="' + ti("domain") + '"><span class="need-h"><span class="kind" style="--k:var(--cobalt)">READ</span>Skills to know</span><span class="need-chips">' + sk.map((s) => '<span class="ichip sk" style="--c:' + DOM[SKILL[s].domain].color + '" title="' + esc(SKILL[s].name) + '">' + s + "</span>").join("") + '</span><span class="need-sub">' + sk.map((s) => esc(SKILL[s].name)).slice(0, 3).join(" · ") + (sk.length > 3 ? " · +" + (sk.length - 3) + " more" : "") + "</span></button>");
+    if (qs.length) { const ok = qs.filter((q) => qStatus(q) === "ok").length, done = qs.filter((q) => S.examAnswers[q]).length; tiles.push('<button class="need" data-action="study" data-day="' + di + '" data-task="' + d.tasks.findIndex((t) => t.studyTarget.questionIds) + '"><span class="need-h"><span class="kind" style="--k:var(--rust)">SOLVE</span>Required questions · ' + done + "/" + qs.length + '</span><span class="need-chips">' + qs.map((q) => qChip(q)).join("") + '</span><span class="need-sub">' + (done === qs.length ? ok + "/" + qs.length + " correct" : "Only these " + qs.length + " — not the whole domain") + "</span></button>"); }
+    else { const px = d.tasks.findIndex((t) => t.studyTarget.type === "exam"); if (px >= 0) tiles.push('<button class="need" data-action="study" data-day="' + di + '" data-task="' + px + '"><span class="need-h"><span class="kind" style="--k:var(--rust)">SIMULATE</span>Timed simulation</span><span class="need-chips"><span class="ichip">' + FORMS.full.n + " items · " + mmss(formTotal("full")) + '</span></span><span class="need-sub">Pass bar 720 · Sprint form if short on time</span></button>'); }
+    const fx = ti("flashcards");
+    if (fx >= 0) { const f = d.tasks[fx].studyTarget.filter, c = cardCounts(f); tiles.push('<button class="need" data-action="study" data-day="' + di + '" data-task="' + fx + '"><span class="need-h"><span class="kind" style="--k:var(--moss)">DRILL</span>Flashcards</span><span class="need-chips"><span class="ichip' + (c.due ? " hot" : "") + '">' + c.due + ' due</span><span class="ichip">' + c.total + " in " + esc(filterLabel(f)) + '</span></span><span class="need-sub">' + (c.due ? "Clear the due cards" : "Nothing due right now") + "</span></button>"); }
+    const sx = ti("schematic");
+    if (sx >= 0) { const st = d.tasks[sx].studyTarget, nd = st.nodeId ? nodeOf(st.diagramId, st.nodeId) : null; tiles.push('<button class="need" data-action="study" data-day="' + di + '" data-task="' + sx + '"><span class="need-h"><span class="kind" style="--k:var(--amber)">' + (st.blindRecall ? "RECALL" : "TRACE") + '</span>Blueprint ' + st.diagramId + '</span><span class="need-chips"><span class="ichip">' + (nd ? esc(nd.label) : "All components") + '</span></span><span class="need-sub">' + (st.blindRecall ? "Name each component from memory" : "Follow the signal flow") + "</span></button>"); }
+    const ex = extra.length ? '<button class="extra" data-action="extra-practice" data-day="' + di + '"><b>Optional</b> · ' + extra.length + " more question" + (extra.length === 1 ? "" : "s") + " on today’s skills · " + extra.filter((id) => S.examAnswers[id]).length + " answered →</button>" : "";
+    return tiles.length ? '<div class="sec-label">What today needs</div><div class="needs">' + tiles.join("") + "</div>" + ex : "";
+  }
+
   function protocolCard() {
-    const pts = [{ m: 0, q: "Start", key: false }, { m: 30, q: "Q18", key: true }, { m: 60, q: "Q35", key: true }, { m: 90, q: "Q53", key: true }, { m: 120, q: "Q70", key: true }];
+    const pts = [{ m: 0, q: "Start", key: false }, { m: 30, q: "#18", key: true }, { m: 60, q: "#35", key: true }, { m: 90, q: "#53", key: true }, { m: 120, q: "#70", key: true }];
     return '<div class="protocol' + (UI.protocolFlash ? " flash" : "") + '" id="exam-day-card"><div class="proto-head"><span class="eyebrow">Quick-Reference · Exam-Room Protocol</span><b>70 items · 120 min · 1m 43s / item · pass 720</b></div>' +
       '<div class="pace-track">' + pts.map((p) => '<span class="pt' + (p.key ? " key" : "") + '" style="left:' + (p.m / 120) * 100 + '%"><span class="t">' + p.m + 'm</span><span class="q">' + p.q + "</span></span>").join("") + "</div>" +
       '<div class="proto-grid">' +
-      "<div><h4>Pacing</h4><ul><li>Q18 by 30 min, Q35 by 60, Q53 by 90, Q70 by 120.</li><li>Behind by >3 items at a checkpoint? Answer-and-flag faster until caught up.</li><li>Leave ~5 min to revisit flags.</li></ul></div>" +
+      "<div><h4>Pacing</h4><ul><li>Item 18 by 30 min, item 35 by 60, item 53 by 90, item 70 by 120.</li><li>Behind by >3 items at a checkpoint? Answer-and-flag faster until caught up.</li><li>Leave ~5 min to revisit flags.</li></ul></div>" +
       "<div><h4>Triage</h4><ul><li>Read the question line first, then the artifact.</li><li>>2.5 min on one item: best remaining option, flag, move.</li><li>10 trial items are unmarked — treat every item as scored.</li></ul></div>" +
       "<div><h4>Trap Radar</h4><ul><li>Prompt-only controls where code should enforce.</li><li>Aggregate metric hiding a slice regression; pass@k sold as reliability.</li><li>Fresh UUID per retry · monolithic tool loading · absolute SLAs.</li></ul></div>" +
       "</div></div>";
@@ -4491,7 +4583,7 @@ const DIAGRAMS = [
   /* =====================================================================
      VIEW 5 — Practice exam
      ===================================================================== */
-  function guidedList() { const f = UI.exam.filter; return BANK.filter((q) => f === "ALL" || (f === "MULTI" ? isMulti(q) : q.domain === f)).map((q) => q.id); }
+  function guidedList() { const f = UI.exam.filter; if (f === "TASK" && UI.exam.set) return UI.exam.set.filter((id) => Q[id]); return BANK.filter((q) => f === "ALL" || (f === "MULTI" ? isMulti(q) : q.domain === f)).map((q) => q.id); }
   function guidedElapsed() { const E = UI.exam; return (E.qTime[E.qid] || 0) + (E.start ? (Date.now() - E.start) / 1000 : 0); }
   function proctorElapsed() { const P = UI.proctor; const qid = P.order[P.idx]; return (P.times[qid] || 0) + (P.itemStart ? (Date.now() - P.itemStart) / 1000 : 0); }
   function pauseExamClocks() {
@@ -4535,7 +4627,7 @@ const DIAGRAMS = [
       const list = guidedList();
       if (!list.includes(E.qid)) { E.qid = list[0]; E.selected = null; }
       const answered = Object.keys(S.examAnswers).length, correct = Object.values(S.examAnswers).filter((a) => a.correct).length;
-      $("#examToolbar").innerHTML = seg + '<select id="examFilter" aria-label="Domain filter"><option value="ALL">All domains (' + BANK.length + ')</option>' + DOMAINS.map((d) => '<option value="' + d.id + '"' + (E.filter === d.id ? " selected" : "") + ">" + d.id + " · " + esc(d.short) + " (" + BANK.filter((q) => q.domain === d.id).length + ")</option>").join("") + '<option value="MULTI"' + (E.filter === "MULTI" ? " selected" : "") + ">Select-two practice · optional (" + BANK.filter(isMulti).length + ")</option></select>" +
+      $("#examToolbar").innerHTML = seg + '<select id="examFilter" aria-label="Domain filter">' + (E.set ? '<option value="TASK">★ ' + esc(E.setLabel) + (E.set.length <= 4 ? " · " + E.set.join(" · ") : "") + " (" + E.set.length + ")</option>" : "") + '<option value="ALL">All domains (' + BANK.length + ')</option>' + DOMAINS.map((d) => '<option value="' + d.id + '"' + (E.filter === d.id ? " selected" : "") + ">" + d.id + " · " + esc(d.short) + " (" + BANK.filter((q) => q.domain === d.id).length + ")</option>").join("") + '<option value="MULTI"' + (E.filter === "MULTI" ? " selected" : "") + ">Select-two practice · optional (" + BANK.filter(isMulti).length + ")</option></select>" +
         '<span class="small" style="font-family:var(--mono)">Answered ' + answered + "/" + BANK.length + " · Correct " + correct + (answered ? " · " + Math.round((correct / answered) * 100) + "%" : "") + "</span>" +
         (answered ? '<button class="btn" data-action="exam-clear-all" style="margin-left:auto">Clear all guided answers</button>' : "");
       $("#examFilter").value = E.filter;
@@ -4571,11 +4663,18 @@ const DIAGRAMS = [
         '<div class="trap-line"><span>Trap</span>' + esc(q.trapCategory) + "</div>" +
         '<div class="ractions"><button class="btn btn-cobalt" data-action="route" data-target="' + enc({ type: "schematic", diagramId: q.diagram.id, signalFlow: true, blindRecall: false, nodeId: q.diagram.node }) + '">Open Blueprint ' + q.diagram.id + " → " + esc(n.label) + '</button><button class="btn" data-action="route" data-target="' + enc({ type: "domain", domainIds: [q.domain], highlightSkills: [q.skill] }) + '">Review Skill ' + q.skill + '</button><button class="btn" data-action="exam-retry">Retry question</button></div></div>';
     }
-    $("#examBody").innerHTML = pal + '<div class="split">' + artifactHTML(q) + '<section class="qpane"><div class="qhead"><span class="qid">' + q.id + '</span><span class="qmeta">' + qmeta(q) + "</span>" + pace + '<button class="flagbtn' + (flagged ? " on" : "") + '" data-action="exam-flag" aria-pressed="' + flagged + '">' + (flagged ? "⚑ Flagged" : "⚐ Flag") + " [F]</button></div>" +
+    $("#examBody").innerHTML = (E.filter === "TASK" ? setHeader(list) : "") + pal + '<div class="split">' + artifactHTML(q) + '<section class="qpane"><div class="qhead"><span class="qid">' + q.id + '</span><span class="qmeta">' + qmeta(q) + "</span>" + pace + '<button class="flagbtn' + (flagged ? " on" : "") + '" data-action="exam-flag" aria-pressed="' + flagged + '">' + (flagged ? "⚑ Flagged" : "⚐ Flag") + " [F]</button></div>" +
       '<p class="stem">' + fmt(q.stem) + "</p>" + (isMulti(q) && !rec ? '<div class="multi-note">Multiple response · select ' + need(q) + " · " + normPick(E.selected).length + "/" + need(q) + " chosen</div>" : "") + '<div class="opts">' + opts + "</div>" +
       '<div class="qactions"><div class="grp"><button class="btn" data-action="exam-step" data-step="-1"' + (pos <= 0 ? " disabled" : "") + '>← Prev</button><button class="btn" data-action="exam-step" data-step="1"' + (pos >= list.length - 1 ? " disabled" : "") + '>Next →</button></div><div class="grp">' +
       (rec ? "" : '<button class="btn btn-ink" data-action="exam-submit"' + (normPick(E.selected).length === need(q) ? "" : " disabled") + ">Submit [Enter]</button>") + "</div></div>" +
-      '<div class="kbd-hint">' + (pos + 1) + " of " + list.length + " in " + (E.filter === "ALL" ? "all domains" : E.filter === "MULTI" ? "the select-two set" : E.filter) + " · A–" + qLetters(q).slice(-1)[0] + " choose · Enter submit · ←/→ move · F flag</div>" + rationale + "</section></div>";
+      '<div class="kbd-hint">' + (pos + 1) + " of " + list.length + " in " + (E.filter === "ALL" ? "all domains" : E.filter === "MULTI" ? "the select-two set" : E.filter === "TASK" ? "this task set" : E.filter) + " · A–" + qLetters(q).slice(-1)[0] + " choose · Enter submit · ←/→ move · F flag</div>" + rationale + "</section></div>";
+  }
+  function qStatus(id) { const a = S.examAnswers[id]; return a ? (a.correct ? "ok" : "bad") : ""; }
+  function qChip(id, extra) { const st = qStatus(id); return '<span class="qchip ' + st + '" title="' + id + " · Skill " + Q[id].skill + (st ? (st === "ok" ? " · answered correctly" : " · answered incorrectly") : " · not answered yet") + '">' + (st === "ok" ? "✓ " : st === "bad" ? "✗ " : "") + id + (extra || "") + "</span>"; }
+  function setHeader(list) {
+    const done = list.filter((id) => S.examAnswers[id]).length, all = done === list.length;
+    return '<div class="setbar' + (all ? " complete" : "") + '"><span class="setbar-eyebrow">★ ' + esc(UI.exam.setLabel) + '</span><span class="setbar-text">' + (all ? "✓ Set complete · " + list.filter((id) => qStatus(id) === "ok").length + "/" + list.length + " correct" : "Answer these " + list.length + " question" + (list.length === 1 ? "" : "s") + " · " + done + "/" + list.length + " done") + '</span><span class="setbar-chips">' + list.map((id) => qChip(id)).join("") + "</span>" +
+      (all && UI.returnCtx ? '<button class="btn btn-ink" data-action="rs-done">✓ Mark Task Done &amp; Return</button>' : "") + "</div>";
   }
   function submitGuided() {
     const E = UI.exam, q = Q[E.qid];
@@ -4583,7 +4682,7 @@ const DIAGRAMS = [
     const t = Math.round(guidedElapsed());
     E.start = null; delete E.qTime[q.id];
     S.examAnswers[q.id] = { chosen: normPick(E.selected), correct: isRight(q, E.selected), timeSec: t, overPace: t > EXAM.pace, flagged: !!S.flags[q.id], mode: "guided", at: new Date().toISOString() };
-    save(); renderExam(); renderPlan();
+    save(); renderExam(); renderPlan(); renderReturnStrip();
   }
 
   /* ----- proctored ----- */
@@ -4801,6 +4900,8 @@ const DIAGRAMS = [
     "day-step": (el) => { S.activeDay = Math.max(0, Math.min(PLAN.length - 1, S.activeDay + +el.dataset.step)); save(); renderPlan(); },
     "toggle-task": (el) => toggleTask(+el.dataset.day, +el.dataset.task),
     study: (el) => goStudy(+el.dataset.day, +el.dataset.task),
+    "study-q": (el) => { goStudy(+el.dataset.day, +el.dataset.task); openQuestion(el.dataset.q); },
+    "extra-practice": (el) => { const di = +el.dataset.day, ids = extraIds(PLAN[di]); if (!ids.length) return; UI.returnCtx = null; route({ type: "exam", mode: "guided", questionId: ids[0], questionIds: ids, setLabel: dayTag(di) + " · optional extra" }); },
     "rs-done": () => { const c = UI.returnCtx; if (!c) return; S.tasks[taskId(c.di, c.ti)] = true; S.activeDay = c.di; save(); UI.returnCtx = null; setView("plan"); toast("Marked done: " + PLAN[c.di].tasks[c.ti].title); },
     "rs-back": () => { const c = UI.returnCtx; if (!c) return; S.activeDay = c.di; save(); UI.returnCtx = null; setView("plan"); },
     "rs-dismiss": () => { UI.returnCtx = null; renderReturnStrip(); },
