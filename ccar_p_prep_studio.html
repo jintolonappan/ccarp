@@ -602,12 +602,17 @@ details.preview pre{margin:0;max-height:320px;overflow:auto;padding:12px 14px;fo
 .pd-dom > h2 span{font:600 12px var(--mono)}
 .pd-focus{margin:6px 0 2px;color:#333;font-style:italic}
 .pd-sched{margin:0 0 10px;font:500 10.5px var(--mono);color:#555}
-.pd-skill{padding:8px 0;border-bottom:1px solid #ddd;break-inside:avoid}
+.pd-skill{padding:8px 0;border-bottom:1px solid #ddd;break-inside:avoid;page-break-inside:avoid}
 .pd-skill p{margin:3px 0 0;color:#333}
 .pd-skill dl{margin:6px 0 0 10px;padding-left:10px;border-left:2px solid #ccc}
 .pd-skill dt{font-weight:700;margin-top:4px}
 .pd-skill dd{margin:0;color:#333}
-.pd-two{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:12px;break-inside:avoid}
+.pd-two{margin-top:12px}
+.pd-two::after,.one-cols::after{content:"";display:block;clear:both}
+.pd-two > div{float:left;width:calc(50% - 9px)}
+.pd-two > div + div{margin-left:18px}
+.pdoc li,.pdoc dt,.pdoc dd{break-inside:avoid;page-break-inside:avoid}
+.pdoc h2,.pdoc h3,.pdoc h4,.pdoc dt{break-after:avoid;page-break-after:avoid}
 .pd-two h4{margin:0 0 4px;font:700 10px var(--mono);text-transform:uppercase;letter-spacing:.08em}
 .pd-two ol,.pd-two ul{margin:0;padding-left:16px}
 .pd-two li{margin:2px 0}
@@ -621,8 +626,9 @@ details.preview pre{margin:0;max-height:320px;overflow:auto;padding:12px 14px;fo
 .one-facts span{flex:1 1 auto;padding:4px 7px;border-right:1px solid #bbb;font:600 9.5px/1.2 var(--mono);text-align:center}
 .one-facts span:last-child{border-right:0}
 .one-facts small{display:block;font:400 8px var(--sans);color:#555}
-.one-cols{columns:2;column-gap:16px}
-.one-box{break-inside:avoid;margin:0 0 7px;border-left:3px solid var(--c,#111);padding:1px 0 1px 7px}
+.one-col{float:left;width:calc(50% - 8px)}
+.one-col + .one-col{margin-left:16px}
+.one-box{break-inside:avoid;page-break-inside:avoid;margin:0 0 7px;border-left:3px solid var(--c,#111);padding:1px 0 1px 7px}
 .one-box h3{font:700 9.5px var(--mono);text-transform:uppercase;letter-spacing:.06em;margin:0 0 2px;display:flex;justify-content:space-between}
 .one-box ul,.one-box ol{margin:0;padding-left:13px}
 .one-box li{margin:1px 0}
@@ -633,7 +639,7 @@ details.preview pre{margin:0;max-height:320px;overflow:auto;padding:12px 14px;fo
 .one-traps{border:1.5px solid var(--rust);padding:4px 8px;margin-top:2px}
 .one-traps h3{font:700 9.5px var(--mono);text-transform:uppercase;letter-spacing:.06em;margin:0 0 2px;color:var(--rust)}
 .one-traps p{margin:0}
-@media screen and (max-width:900px){.docview-sheet{padding:20px 16px}.pd-two{grid-template-columns:1fr}.one-cols{columns:1}.docview-bar{flex-wrap:wrap}.pd-weights{flex-wrap:wrap}.pd-weights span{flex:1 1 28%!important;border-bottom:1px solid #bbb}}
+@media screen and (max-width:900px){.docview-sheet{padding:20px 16px}.pd-two > div,.one-col{float:none;width:auto;margin-left:0}.docview-bar{flex-wrap:wrap}.pd-weights{flex-wrap:wrap}.pd-weights span{flex:1 1 28%!important;border-bottom:1px solid #bbb}}
 @media print{
   @page{margin:11mm}
   body.doc-open{background:#fff}
@@ -641,8 +647,6 @@ details.preview pre{margin:0;max-height:320px;overflow:auto;padding:12px 14px;fo
   body.doc-open #docView{position:static;background:none;padding:0;overflow:visible}
   body.doc-open .docview-bar,body.doc-open .docview-note{display:none}
   body.doc-open .docview-sheet{box-shadow:none;max-width:none;margin:0;padding:0}
-  .pd-two{grid-template-columns:1fr 1fr}
-  .one-cols{columns:2}
   .pdoc{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -5261,17 +5265,21 @@ const DIAGRAMS = [
       "CI: allow rules + `dontAsk`. `bypassPermissions` only in isolated containers or VMs.",
       "Roll out as versioned plugins via a marketplace. A named human owns every AI-generated change." ] }
   ];
+  /* Two explicit columns (floats print reliably), split where the text is about half, order kept. */
+  function oneCols(boxes) {
+    const len = boxes.map((b) => b.replace(/<[^>]+>/g, "").length), half = len.reduce((a, n) => a + n, 0) / 2;
+    let acc = 0, cut = boxes.length;
+    for (let i = 0; i < boxes.length; i++) { if (acc + len[i] / 2 > half) { cut = i; break; } acc += len[i]; }
+    return '<div class="one-cols"><div class="one-col">' + boxes.slice(0, cut).join("") + '</div><div class="one-col">' + boxes.slice(cut).join("") + "</div></div>";
+  }
   function onePagerDoc() {
     const byWeight = DOMAINS.slice().sort((a, b) => b.weight - a.weight);
     const ord = Object.fromEntries(byWeight.map((d, i) => [d.id, i]));
     const boxes = ONE_PAGER.slice().sort((a, b) => ord[a.id] - ord[b.id]).map((b) => { const d = DOM[b.id]; return '<div class="one-box" style="--c:' + d.color + '"><h3><span>' + d.id + " · " + esc(d.short) + "</span><span>" + d.weight + "%</span></h3><ul>" + b.items.map((t) => "<li>" + fmt(t) + "</li>").join("") + "</ul></div>"; });
     return '<div class="pdoc one"><header class="pd-head"><div><div class="pd-eyebrow">CCAR-P · Exam Day Quick Guide</div><h1>Claude Certified Architect – Professional</h1></div><p>' + esc(PLAN[EXAM_DAY_IDX].label) + ", 2026<br>Weights: " + byWeight.map((d) => d.id + " " + d.weight).join(" · ") + "</p></header>" +
       '<div class="one-facts"><span>' + EXAM.items + "<small>items: " + EXAM.scored + " scored + " + EXAM.trial + " unmarked trial</small></span><span>" + EXAM.minutes + " min<small>≈ 1m 43s per item</small></span><span>" + EXAM.pass + "<small>to pass · scale 100–1,000</small></span><span>MC<small>scenario multiple choice</small></span></div>" +
-      '<div class="one-cols">' +
-      '<div class="one-box"><h3><span>Pacing</span><span>120 min</span></h3><div class="one-pace"><span>#18<small>by 30 min</small></span><span>#35<small>by 60 min</small></span><span>#53<small>by 90 min</small></span><span>#70<small>by 120 min</small></span></div><ul><li>Over 2.5 min on an item: pick the best remaining option, flag, move on.</li><li>Behind by more than 3 items at a checkpoint: answer-and-flag faster until caught up.</li><li>Keep ~5 min for flagged items; treat every item as scored.</li></ul></div>' +
-      '<div class="one-box"><h3><span>Reading an item</span></h3><ol><li>Read the question line first.</li><li>Find the one detail in the artifact that decides it: a constraint, a number, a slice.</li><li>Eliminate trap patterns (below).</li><li>Prefer the option that is enforced in code, measured on real data, and the simplest that meets every constraint.</li></ol></div>' +
-      boxes.join("") +
-      "</div>" +
+      oneCols(['<div class="one-box"><h3><span>Pacing</span><span>120 min</span></h3><div class="one-pace"><span>#18<small>by 30 min</small></span><span>#35<small>by 60 min</small></span><span>#53<small>by 90 min</small></span><span>#70<small>by 120 min</small></span></div><ul><li>Over 2.5 min on an item: pick the best remaining option, flag, move on.</li><li>Behind by more than 3 items at a checkpoint: answer-and-flag faster until caught up.</li><li>Keep ~5 min for flagged items; treat every item as scored.</li></ul></div>',
+      '<div class="one-box"><h3><span>Reading an item</span></h3><ol><li>Read the question line first.</li><li>Find the one detail in the artifact that decides it: a constraint, a number, a slice.</li><li>Eliminate trap patterns (below).</li><li>Prefer the option that is enforced in code, measured on real data, and the simplest that meets every constraint.</li></ol></div>'].concat(boxes)) +
       '<div class="one-traps"><h3>Trap radar</h3><p>Prompt-only controls where code should enforce · aggregate metric hiding a slice regression · pass@k sold as reliability · fresh UUID per retry · every tool schema loaded every turn · absolute SLAs (100%, p100) · the most sophisticated option when a simpler one meets the goal · ZDR treated as residency · timestamp at the top of a cached prompt · one org-wide service account · approval gate on everything.</p></div>' +
       '<div class="pd-foot">Study notes written from the official exam guide and Anthropic documentation; not an official Anthropic document.</div></div>';
   }
