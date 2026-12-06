@@ -2,84 +2,61 @@
   "meta": {
     "studioVersion": "2.0",
     "blueprintDate": "2026-12-07",
-    "exportedAt": "2026-11-30T17:09:20.937Z",
-    "daysUntilExam": 7
+    "exportedAt": "2026-12-06T04:33:01.523Z",
+    "daysUntilExam": 2
   },
   "readinessSummary": {
-    "scaledScore": 260,
+    "scaledScore": 612,
     "passThreshold": 720,
-    "gapToPass": 460,
-    "examQuestionsAnswered": 3,
-    "examQuestionsTotal": 16,
-    "examAccuracyPct": 100,
-    "avgTimePerItemSec": 47,
+    "gapToPass": 108,
+    "examQuestionsAnswered": 23,
+    "examQuestionsTotal": 93,
+    "examAccuracyPct": 91,
+    "avgTimePerItemSec": 48,
     "targetPaceSec": 103,
     "overPaceCount": 0,
-    "flashcardsMastered": 4,
-    "flashcardsDue": 20,
-    "weakFlashcardsCount": 0,
-    "studyPlanPct": 18,
-    "topPriorityDomain": "D3: Integration (21%)"
+    "flashcardsMastered": 16,
+    "flashcardsDue": 28,
+    "weakFlashcardsCount": 7,
+    "studyPlanPct": 45,
+    "topPriorityDomain": "D4: Evaluation (17%)"
   },
   "domainPerformance": [
+    {
+      "domainId": "D4",
+      "name": "Evaluation, Testing, and Optimization",
+      "weightPct": 17,
+      "questionsAnswered": 0,
+      "questionsTotal": 14,
+      "questionsCorrect": 0,
+      "accuracyPct": 0,
+      "avgTimeSec": 0,
+      "weightedPriorityGap": 18.5,
+      "weakCardsCount": 2,
+      "topMissedTraps": []
+    },
     {
       "domainId": "D3",
       "name": "Integration",
       "weightPct": 21,
-      "questionsAnswered": 0,
-      "questionsTotal": 4,
-      "questionsCorrect": 0,
-      "accuracyPct": 0,
-      "avgTimeSec": 0,
-      "weightedPriorityGap": 21,
-      "weakCardsCount": 0,
-      "topMissedTraps": []
-    },
-    {
-      "domainId": "D4",
-      "name": "Evaluation, Testing & Optimization",
-      "weightPct": 17,
-      "questionsAnswered": 0,
-      "questionsTotal": 3,
-      "questionsCorrect": 0,
-      "accuracyPct": 0,
-      "avgTimeSec": 0,
-      "weightedPriorityGap": 17,
-      "weakCardsCount": 0,
-      "topMissedTraps": []
-    },
-    {
-      "domainId": "D5",
-      "name": "Governance, Safety & Risk Management",
-      "weightPct": 16,
-      "questionsAnswered": 0,
-      "questionsTotal": 2,
-      "questionsCorrect": 0,
-      "accuracyPct": 0,
-      "avgTimeSec": 0,
-      "weightedPriorityGap": 16,
-      "weakCardsCount": 0,
-      "topMissedTraps": []
-    },
-    {
-      "domainId": "D2",
-      "name": "Claude Models, Prompting & Context Engineering",
-      "weightPct": 13,
-      "questionsAnswered": 0,
-      "questionsTotal": 2,
-      "questionsCorrect": 0,
-      "accuracyPct": 0,
-      "avgTimeSec": 0,
-      "weightedPriorityGap": 13,
-      "weakCardsCount": 0,
-      "topMissedTraps": []
+      "questionsAnswered": 7,
+      "questionsTotal": 25,
+      "questionsCorrect": 5,
+      "accuracyPct": 71,
+      "avgTimeSec": 46,
+      "weightedPriorityGap": 8.3,
+      "weakCardsCount": 3,
+      "topMissedTraps": [
+        "Swapping Models When the Bottleneck Is a Tool",
+        "Building RAG for a Small Static Corpus"
+      ]
     },
     {
       "domainId": "D7",
-      "name": "Developer Productivity & Operational Enablement",
+      "name": "Developer Productivity and Operational Enablement",
       "weightPct": 8,
       "questionsAnswered": 0,
-      "questionsTotal": 1,
+      "questionsTotal": 6,
       "questionsCorrect": 0,
       "accuracyPct": 0,
       "avgTimeSec": 0,
@@ -89,10 +66,10 @@
     },
     {
       "domainId": "D6",
-      "name": "Stakeholder Communication & Lifecycle Management",
+      "name": "Stakeholder Communication and Lifecycle Management",
       "weightPct": 7,
       "questionsAnswered": 0,
-      "questionsTotal": 1,
+      "questionsTotal": 8,
       "questionsCorrect": 0,
       "accuracyPct": 0,
       "avgTimeSec": 0,
@@ -101,33 +78,144 @@
       "topMissedTraps": []
     },
     {
-      "domainId": "D1",
-      "name": "Solution Design & Architecture",
-      "weightPct": 18,
-      "questionsAnswered": 3,
-      "questionsTotal": 3,
-      "questionsCorrect": 3,
+      "domainId": "D2",
+      "name": "Claude Models, Prompting, and Context Engineering",
+      "weightPct": 13,
+      "questionsAnswered": 10,
+      "questionsTotal": 13,
+      "questionsCorrect": 10,
       "accuracyPct": 100,
-      "avgTimeSec": 47,
+      "avgTimeSec": 45,
+      "weightedPriorityGap": 1.5,
+      "weakCardsCount": 2,
+      "topMissedTraps": []
+    },
+    {
+      "domainId": "D1",
+      "name": "Solution Design and Architecture",
+      "weightPct": 18,
+      "questionsAnswered": 5,
+      "questionsTotal": 13,
+      "questionsCorrect": 5,
+      "accuracyPct": 100,
+      "avgTimeSec": 59,
+      "weightedPriorityGap": 0,
+      "weakCardsCount": 0,
+      "topMissedTraps": []
+    },
+    {
+      "domainId": "D5",
+      "name": "Governance, Safety, and Risk Management",
+      "weightPct": 16,
+      "questionsAnswered": 1,
+      "questionsTotal": 14,
+      "questionsCorrect": 1,
+      "accuracyPct": 100,
+      "avgTimeSec": 39,
       "weightedPriorityGap": 0,
       "weakCardsCount": 0,
       "topMissedTraps": []
     }
   ],
-  "missedOrFlaggedQuestions": [],
-  "weakFlashcards": [],
+  "missedOrFlaggedQuestions": [
+    {
+      "id": "Q21",
+      "domain": "D3",
+      "skill": "3.3 Relieving the Binding Performance Constraint",
+      "chosen": "D",
+      "correct": "A",
+      "responseType": "single",
+      "flagged": false,
+      "timeSec": 78,
+      "overPace": false,
+      "trapCategory": "Swapping Models When the Bottleneck Is a Tool"
+    },
+    {
+      "id": "Q68",
+      "domain": "D3",
+      "skill": "3.5 Retrieval Architecture Selection",
+      "chosen": "A",
+      "correct": "B",
+      "responseType": "single",
+      "flagged": false,
+      "timeSec": 36,
+      "overPace": false,
+      "trapCategory": "Building RAG for a Small Static Corpus"
+    }
+  ],
+  "weakFlashcards": [
+    {
+      "id": "FC03",
+      "domain": "D3",
+      "front": "A tool call fails because the customer_id does not exist. Protocol error or isError result?",
+      "lapses": 1,
+      "easeFactor": 2.45,
+      "lastRating": "Good"
+    },
+    {
+      "id": "FC04",
+      "domain": "D3",
+      "front": "A remote, OAuth-protected, multi-tenant MCP server must serve 40 agent hosts. Which transport?",
+      "lapses": 1,
+      "easeFactor": 2.45,
+      "lastRating": "Good"
+    },
+    {
+      "id": "FC10",
+      "domain": "D4",
+      "front": "A pairwise LLM judge prefers whichever response is shown first 64% of the time. Mitigation?",
+      "lapses": 3,
+      "easeFactor": 1.9,
+      "lastRating": "Again"
+    },
+    {
+      "id": "FC11",
+      "domain": "D4",
+      "front": "An autonomous support agent scores 96% on pass@5, but leadership wants consistent correct answers for every customer. Which metric matters and why?",
+      "lapses": 2,
+      "easeFactor": 2.1,
+      "lastRating": "Again"
+    },
+    {
+      "id": "FC17",
+      "domain": "D3",
+      "front": "A compromised agent session is exfiltrating data through a CRM tool. Which control should already exist?",
+      "lapses": 2,
+      "easeFactor": 2.1,
+      "lastRating": "Again"
+    },
+    {
+      "id": "FC19",
+      "domain": "D2",
+      "front": "Extended thinking + tool use: what must the next request contain?",
+      "lapses": 2,
+      "easeFactor": 2.1,
+      "lastRating": "Again"
+    },
+    {
+      "id": "FC29",
+      "domain": "D2",
+      "front": "Outputs vary wildly across runs: different lengths, audiences, missing key items. First fix?",
+      "lapses": 0,
+      "easeFactor": 2.2,
+      "lastRating": "Hard"
+    }
+  ],
   "studyPlanProgress": {
-    "completedTasks": 8,
+    "completedTasks": 20,
     "totalTasks": 44,
     "daysCompleted": [
       "Day 01 (Fri, Nov 27)",
-      "Day 02 (Sat, Nov 28)"
+      "Day 02 (Sat, Nov 28)",
+      "Day 03 (Sun, Nov 29)",
+      "Day 04 (Mon, Nov 30)",
+      "Day 05 (Tue, Dec 1)"
     ],
     "pendingTasksToday": [
-      "Read Domain 3 briefing: Transports, Discovery, Connections, Schemas",
-      "Trace Blueprint B: Agent Loop → Progressive Index → Connection Layer",
-      "Solve MCP scenarios (Q01, Q03)",
-      "Drill Domain 3 flashcards"
+      "Read Domains 7 & 6 briefings",
+      "Solve 1 scenario: managed settings",
+      "Inspect Blueprint D: Audit & Day-2 Ops node",
+      "Solve 1 scenario: SLA audit"
     ]
   },
   "diagramExploration": {
@@ -140,7 +228,21 @@
       "A:chain",
       "A:hitl",
       "A:effects",
-      "A:ingress"
+      "A:ingress",
+      "B:index",
+      "B:loop",
+      "B:mcp",
+      "B:apicli",
+      "B:a2a",
+      "C:bp1",
+      "C:skills",
+      "C:bp2",
+      "C:dynamic",
+      "B:idem",
+      "B:mesh",
+      "B:session",
+      "B:systems",
+      "C:evalops"
     ],
     "recalledNodes": [
       "A:rt_messages",
@@ -166,9 +268,21 @@
       "d2t1": true,
       "d2t2": true,
       "d2t3": true,
-      "d2t4": true
+      "d2t4": true,
+      "d4t1": true,
+      "d4t2": true,
+      "d4t3": true,
+      "d4t4": true,
+      "d3t1": true,
+      "d3t2": true,
+      "d3t3": true,
+      "d3t4": true,
+      "d5t2": true,
+      "d5t3": true,
+      "d5t4": true,
+      "d5t1": true
     },
-    "activeDay": 2,
+    "activeDay": 4,
     "examAnswers": {
       "Q05": {
         "chosen": "C",
@@ -196,6 +310,186 @@
         "flagged": false,
         "mode": "guided",
         "at": "2026-11-28T06:24:32.959Z"
+      },
+      "Q01": {
+        "chosen": "A",
+        "correct": true,
+        "timeSec": 38,
+        "overPace": false,
+        "flagged": false,
+        "mode": "guided",
+        "at": "2026-11-30T22:06:19.272Z"
+      },
+      "Q02": {
+        "chosen": "A",
+        "correct": true,
+        "timeSec": 37,
+        "overPace": false,
+        "flagged": false,
+        "mode": "guided",
+        "at": "2026-11-30T22:07:03.506Z"
+      },
+      "Q03": {
+        "chosen": "A",
+        "correct": true,
+        "timeSec": 54,
+        "overPace": false,
+        "flagged": false,
+        "mode": "guided",
+        "at": "2026-11-30T22:08:00.288Z"
+      },
+      "Q08": {
+        "chosen": "C",
+        "correct": true,
+        "timeSec": 25,
+        "overPace": false,
+        "flagged": false,
+        "mode": "guided",
+        "at": "2026-12-01T04:26:59.603Z"
+      },
+      "Q09": {
+        "chosen": "A",
+        "correct": true,
+        "timeSec": 83,
+        "overPace": false,
+        "flagged": false,
+        "mode": "guided",
+        "at": "2026-12-01T04:28:25.021Z"
+      },
+      "Q25": {
+        "chosen": "A",
+        "correct": true,
+        "timeSec": 77,
+        "overPace": false,
+        "flagged": false,
+        "mode": "guided",
+        "at": "2026-12-01T04:30:26.949Z"
+      },
+      "Q26": {
+        "chosen": "B",
+        "correct": true,
+        "timeSec": 35,
+        "overPace": false,
+        "flagged": false,
+        "mode": "guided",
+        "at": "2026-12-01T04:31:04.411Z"
+      },
+      "Q27": {
+        "chosen": "D",
+        "correct": true,
+        "timeSec": 25,
+        "overPace": false,
+        "flagged": false,
+        "mode": "guided",
+        "at": "2026-12-01T04:31:31.043Z"
+      },
+      "Q28": {
+        "chosen": "C",
+        "correct": true,
+        "timeSec": 30,
+        "overPace": false,
+        "flagged": false,
+        "mode": "guided",
+        "at": "2026-12-01T04:32:02.662Z"
+      },
+      "Q29": {
+        "chosen": "D",
+        "correct": true,
+        "timeSec": 49,
+        "overPace": false,
+        "flagged": false,
+        "mode": "guided",
+        "at": "2026-12-01T04:32:53.504Z"
+      },
+      "Q30": {
+        "chosen": "A",
+        "correct": true,
+        "timeSec": 39,
+        "overPace": false,
+        "flagged": false,
+        "mode": "guided",
+        "at": "2026-12-01T04:33:50.666Z"
+      },
+      "Q65": {
+        "chosen": "A",
+        "correct": true,
+        "timeSec": 43,
+        "overPace": false,
+        "flagged": false,
+        "mode": "guided",
+        "at": "2026-12-01T04:34:35.587Z"
+      },
+      "Q66": {
+        "chosen": "D",
+        "correct": true,
+        "timeSec": 43,
+        "overPace": false,
+        "flagged": false,
+        "mode": "guided",
+        "at": "2026-12-01T04:35:23.407Z"
+      },
+      "Q04": {
+        "chosen": "B",
+        "correct": true,
+        "timeSec": 30,
+        "overPace": false,
+        "flagged": false,
+        "mode": "guided",
+        "at": "2026-12-02T04:56:26.898Z"
+      },
+      "Q21": {
+        "chosen": "D",
+        "correct": false,
+        "timeSec": 78,
+        "overPace": false,
+        "flagged": false,
+        "mode": "guided",
+        "at": "2026-12-02T04:57:48.078Z"
+      },
+      "Q23": {
+        "chosen": "D",
+        "correct": true,
+        "timeSec": 52,
+        "overPace": false,
+        "flagged": false,
+        "mode": "guided",
+        "at": "2026-12-02T04:59:41.048Z"
+      },
+      "Q68": {
+        "chosen": "A",
+        "correct": false,
+        "timeSec": 36,
+        "overPace": false,
+        "flagged": false,
+        "mode": "guided",
+        "at": "2026-12-02T05:03:54.278Z"
+      },
+      "Q17": {
+        "chosen": "B",
+        "correct": true,
+        "timeSec": 97,
+        "overPace": false,
+        "flagged": false,
+        "mode": "guided",
+        "at": "2026-12-02T05:09:08.920Z"
+      },
+      "Q18": {
+        "chosen": "C",
+        "correct": true,
+        "timeSec": 61,
+        "overPace": false,
+        "flagged": false,
+        "mode": "guided",
+        "at": "2026-12-02T05:10:12.519Z"
+      },
+      "Q19": {
+        "chosen": "D",
+        "correct": true,
+        "timeSec": 38,
+        "overPace": false,
+        "flagged": false,
+        "mode": "guided",
+        "at": "2026-12-02T05:10:54.098Z"
       }
     },
     "flags": {},
@@ -206,8 +500,8 @@
         "ease": 2.65,
         "due": 1796106024805,
         "lapses": 0,
-        "lastRating": 4,
-        "reviews": 1
+        "reviews": 1,
+        "lastRating": 4
       },
       "FC07": {
         "reps": 1,
@@ -215,8 +509,8 @@
         "ease": 2.65,
         "due": 1796106059284,
         "lapses": 0,
-        "lastRating": 4,
-        "reviews": 1
+        "reviews": 1,
+        "lastRating": 4
       },
       "FC08": {
         "reps": 1,
@@ -224,8 +518,8 @@
         "ease": 2.65,
         "due": 1796106067651,
         "lapses": 0,
-        "lastRating": 4,
-        "reviews": 1
+        "reviews": 1,
+        "lastRating": 4
       },
       "FC09": {
         "reps": 1,
@@ -233,8 +527,179 @@
         "ease": 2.65,
         "due": 1796106080331,
         "lapses": 0,
-        "lastRating": 4,
-        "reviews": 1
+        "reviews": 1,
+        "lastRating": 4
+      },
+      "FC01": {
+        "reps": 2,
+        "interval": 3,
+        "ease": 2.65,
+        "due": 1796447539292,
+        "lapses": 0,
+        "reviews": 2,
+        "lastRating": 3
+      },
+      "FC02": {
+        "reps": 2,
+        "interval": 3,
+        "ease": 2.65,
+        "due": 1796447576874,
+        "lapses": 0,
+        "reviews": 2,
+        "lastRating": 3
+      },
+      "FC03": {
+        "reps": 3,
+        "interval": 15,
+        "ease": 2.45,
+        "due": 1797486325165,
+        "lapses": 1,
+        "lastRating": 3,
+        "reviews": 4
+      },
+      "FC04": {
+        "reps": 3,
+        "interval": 15,
+        "ease": 2.45,
+        "due": 1797486335327,
+        "lapses": 1,
+        "lastRating": 3,
+        "reviews": 4
+      },
+      "FC05": {
+        "reps": 2,
+        "interval": 6,
+        "ease": 2.8,
+        "due": 1796706847863,
+        "lapses": 0,
+        "reviews": 2,
+        "lastRating": 4
+      },
+      "FC10": {
+        "reps": 0,
+        "interval": 0.006944444444444444,
+        "ease": 1.9,
+        "due": 1796190861508,
+        "lapses": 3,
+        "lastRating": 1,
+        "reviews": 3
+      },
+      "FC11": {
+        "reps": 0,
+        "interval": 0.006944444444444444,
+        "ease": 2.1,
+        "due": 1796190867686,
+        "lapses": 2,
+        "lastRating": 1,
+        "reviews": 2
+      },
+      "FC18": {
+        "reps": 1,
+        "interval": 3,
+        "ease": 2.65,
+        "due": 1796359046179,
+        "lapses": 0,
+        "reviews": 1,
+        "lastRating": 4
+      },
+      "FC19": {
+        "reps": 0,
+        "interval": 0.006944444444444444,
+        "ease": 2.1,
+        "due": 1796190900095,
+        "lapses": 2,
+        "lastRating": 1,
+        "reviews": 2
+      },
+      "FC20": {
+        "reps": 1,
+        "interval": 3,
+        "ease": 2.65,
+        "due": 1796359094336,
+        "lapses": 0,
+        "reviews": 1,
+        "lastRating": 4
+      },
+      "FC28": {
+        "reps": 2,
+        "interval": 3,
+        "ease": 2.35,
+        "due": 1796449562629,
+        "lapses": 0,
+        "lastRating": 3,
+        "reviews": 2
+      },
+      "FC29": {
+        "reps": 2,
+        "interval": 1,
+        "ease": 2.2,
+        "due": 1796276779044,
+        "lapses": 0,
+        "lastRating": 2,
+        "reviews": 2
+      },
+      "FC30": {
+        "reps": 1,
+        "interval": 3,
+        "ease": 2.65,
+        "due": 1796359152955,
+        "lapses": 0,
+        "reviews": 1,
+        "lastRating": 4
+      },
+      "FC31": {
+        "reps": 1,
+        "interval": 3,
+        "ease": 2.65,
+        "due": 1796359163422,
+        "lapses": 0,
+        "reviews": 1,
+        "lastRating": 4
+      },
+      "FC17": {
+        "reps": 0,
+        "interval": 0.006944444444444444,
+        "ease": 2.1,
+        "due": 1796190881342,
+        "lapses": 2,
+        "lastRating": 1,
+        "reviews": 2
+      },
+      "FC32": {
+        "reps": 1,
+        "interval": 1,
+        "ease": 2.5,
+        "due": 1796274937107,
+        "lapses": 0,
+        "reviews": 1,
+        "lastRating": 3
+      },
+      "FC33": {
+        "reps": 2,
+        "interval": 3,
+        "ease": 2.35,
+        "due": 1796449597268,
+        "lapses": 0,
+        "lastRating": 3,
+        "reviews": 2
+      },
+      "FC34": {
+        "reps": 1,
+        "interval": 1,
+        "ease": 2.5,
+        "due": 1796274996110,
+        "lapses": 0,
+        "reviews": 1,
+        "lastRating": 3
+      },
+      "FC35": {
+        "reps": 2,
+        "interval": 3,
+        "ease": 2.35,
+        "due": 1796449621779,
+        "lapses": 0,
+        "lastRating": 3,
+        "reviews": 2
       }
     },
     "inspectedNodes": [
@@ -246,7 +711,21 @@
       "A:chain",
       "A:hitl",
       "A:effects",
-      "A:ingress"
+      "A:ingress",
+      "B:index",
+      "B:loop",
+      "B:mcp",
+      "B:apicli",
+      "B:a2a",
+      "C:bp1",
+      "C:skills",
+      "C:bp2",
+      "C:dynamic",
+      "B:idem",
+      "B:mesh",
+      "B:session",
+      "B:systems",
+      "C:evalops"
     ],
     "recalledNodes": [
       "A:rt_messages",
@@ -261,7 +740,7 @@
     ],
     "redrillNodes": [],
     "proctorHistory": [],
-    "focusPreset": 75,
+    "focusPreset": 15,
     "createdAt": "2026-11-28T06:12:01.401Z"
   }
 }
