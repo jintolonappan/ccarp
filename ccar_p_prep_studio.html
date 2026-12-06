@@ -265,6 +265,11 @@ button.qchip:hover small{color:var(--paper)}
 .sched-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
 .sched-title{font-size:12.5px;font-weight:600;color:var(--ink-2);margin-right:14px}
 .skill-days{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
+.concepts{margin-top:10px;border-top:1px dashed var(--rule);padding-top:8px}
+.concepts-h{font:700 9.5px var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--cobalt)}
+.concepts dl{margin:6px 0 0}
+.concepts dt{font-weight:700;font-size:12.5px;margin-top:7px}
+.concepts dd{margin:2px 0 0;font-size:12.5px;line-height:1.5;color:var(--ink-2)}
 .daychip{display:inline-flex;align-items:baseline;gap:6px;font:700 10.5px var(--mono);padding:3px 8px;border:1px solid var(--cobalt);color:var(--cobalt);background:var(--cobalt-soft);white-space:nowrap}
 .daychip small{font-weight:500;font-size:9.5px;opacity:.8}
 .daychip.today{border-color:var(--rust);background:var(--rust);color:#fff}
@@ -950,7 +955,7 @@ const PLAN = [
       "<b>Coverage gaps:</b> map each production failure to the missing dimension — accuracy, groundedness, latency, cost, safety, security — or a missing grading target, and add that metric to the gate.",
       "<b>Derive evals from the business process:</b> the success criterion comes from the outcome the decision serves; the test set mirrors the deployed traffic mix and its hard slices.",
       "<b>Judge bias:</b> position (swap order), verbosity (length-controlled rubric), self-preference (different judge), drift (pin and re-calibrate). Calibrate against human labels.",
-      "<b>Experimental design:</b> several trials per case, paired comparison, confidence intervals; pass^k when every attempt must succeed."
+      "<b>Experimental design:</b> several trials per case, paired comparison, confidence intervals. <b>pass@k</b> = at least one of k attempts succeeds, 1 − (1 − p)^k (capability). <b>pass^k</b> = all k succeed, p^k (reliability). Consistency requirements are pass^k."
     ],
     tasks: [
       { title: "Read Domain 4 briefing: Coverage, Business Evals, Judges, Trials", dur: 30, studyTarget: { type: "domain", domainIds: ["D4"], highlightSkills: ["4.1", "4.2", "4.3", "4.4"] } },
@@ -1032,6 +1037,112 @@ const PLAN = [
 /* ---------------------------------------------------------------------
    Flashcards: 24 (D3 5 · D1 4 · D4 4 · D5 4 · D2 3 · D7 2 · D6 2)
    --------------------------------------------------------------------- */
+// Key concepts the practice questions rely on, shown under each skill in the Domain Guide.
+const CONCEPTS = {
+  "1.2": [
+    ["Enforce access before content enters context", "Filtering an answer after generation can't stop leaks through paraphrase, totals or summaries. Restrict what retrieval returns to what the requesting user may see."],
+    ["First component to saturate", "Multiply the peak load out (requests × items per request) and compare it with each component's capacity. The first hard ceiling fails first; a single point of failure is a resilience gap, not necessarily the first throughput failure."]
+  ],
+  "1.3": [
+    ["Routing pattern", "A router classifies each request and sends high-volume, well-understood intents to narrow workflows with their own prompt and minimal tools. A general agent handles only the long tail."],
+    ["Augmented LLM", "One model call plus retrieval, tools or structured output. Right for single-step tasks with known inputs and a fixed output shape, e.g. classify into one of 14 queues or fill an 8-field template."],
+    ["Workflow with an agent for exceptions", "When a control fixes the steps and their order, code runs the steps; Claude does the fuzzy step (e.g. extraction) and an agent handles only the open-ended exceptions."]
+  ],
+  "1.4": [
+    ["Parallel fan-out arithmetic", "Independent subagents run in parallel take as long as the slowest branch, not the sum of all branches. Re-add the fixed steps before and after to check the SLO."],
+    ["Subagent isolation", "Each subagent gets a fresh context, a scoped brief and the minimum read-only tools, and returns a condensed summary. Inheriting the parent's context causes cross-contamination and token bloat."]
+  ],
+  "1.6": [
+    ["Stateless high-volume calls", "One tool-free call per item at high volume needs only the Messages API (structured output, cached prefix, horizontal scaling). Agent runtimes add sessions and sandboxes it doesn't use; Message Batches can take up to 24 h, so it fails tight latency targets."]
+  ],
+  "2.3": [
+    ["Few-shot done right", "Use a few diverse examples that include the hard cases, and wrap examples and input in clearly labeled XML tags (e.g. <example>) so the model can tell them apart. Many examples of one kind teach a narrow pattern and cost tokens."]
+  ],
+  "2.4": [
+    ["Cut uncached tokens first", "Cached prefix reads cost about a tenth of the normal input price. The biggest saving usually comes from the large uncached segments, such as retrieval depth or conversation history, not from trimming cached tools or system prompt."]
+  ],
+  "2.5": [
+    ["Byte-identical prefix", "A cache hit needs the prefix byte-for-byte identical up to the breakpoint, in the order tools → system → messages. A timestamp, request ID or a tools array built in a different order each call changes those bytes. A longer TTL can't fix a key that changes on every call."],
+    ["Skills progressive disclosure", "Only each Skill's name and description sit in context. The SKILL.md body, references and scripts load when a task needs them, so rare procedures stay available without filling every session."]
+  ],
+  "2.6": [
+    ["Thinking blocks in tool loops", "With extended thinking and tool use, send the previous assistant turn back exactly as returned: thinking blocks with their signature, unmodified, plus the tool_use, then the tool_result."],
+    ["Context editing vs. memory vs. compaction", "Context editing clears stale tool results; the memory tool stores distilled facts client-side across sessions; compaction summarizes long history. A bigger context window only postpones the same failure."]
+  ],
+  "3.2": [
+    ["Delegated user credentials", "The agent acts with the signed-in user's own scoped token, so the downstream system enforces that user's permissions. An org-wide service account lets any request escalate privilege, whatever the prompt says."],
+    ["Auth for remote MCP servers", "Use OAuth-based authorization with short-lived, per-user, scoped tokens. A shared, non-expiring bearer token is unattributable and over-privileged; revoke a leaked one first."],
+    ["Backend proxy", "Anything shipped in a client app can be extracted. Calls go through your backend, which holds the key, authenticates users and applies quotas and moderation."],
+    ["Filter by ACL at retrieval", "Apply the user's document ACLs as a filter in the retrieval query, with ACL metadata synced from the source, so the model only ever sees permitted chunks."]
+  ],
+  "3.3": [
+    ["Measure the latency breakdown", "Split end-to-end time into model, tool and network segments before acting. A slow synchronous tool call often dominates: cache or replicate its data if it changes rarely, and stream progress to cut perceived latency."]
+  ],
+  "3.4": [
+    ["Per-session cost signals", "Track tokens and turns per session and per tenant, enforce budgets and alert on anomalies. This catches runaway loops in hours; aggregate error rate and latency stay normal."],
+    ["End-to-end trace ID", "Carry one trace ID through every orchestrator and subagent hand-off, record each subagent's outcome, and alert when synthesis runs on incomplete results."],
+    ["Silent correctness failures", "When the system is up, fast and error-free but wrong, only result validation (schema and value ranges) and sampled quality review of live outputs, by humans or a judge, can see it."]
+  ],
+  "3.5": [
+    ["Contextual retrieval", "Prepend document-level context (e.g. which contract and party) to each chunk before indexing, so chunks keep their identity. Combine with BM25 keyword matching for exact names and IDs, reranking, and a fallback for low-score results."]
+  ],
+  "3.6": [
+    ["A2A task lifecycle", "To delegate to an autonomous partner agent, submit a task, track its state (working, input-required, completed) and answer input-required prompts. You hand over the goal without seeing its internals; MCP is for calling well-defined tools yourself."],
+    ["Long-running jobs over MCP", "Checkpoint each step so a dropped client can resume instead of restarting, and make each step idempotent so a replay can't double-write."]
+  ],
+  "3.8": [
+    ["isError vs. protocol error", "A recoverable tool failure (bad input, record not found) returns a normal tool result with isError: true and an actionable message, so the model can correct itself. Protocol errors are for unknown tools or malformed requests."],
+    ["Tool schema as the contract", "Types, formats (ISO-8601 dates), bounds, enums and required fields remove ambiguity before the call is made. Keep server-side validation, but return actionable errors."],
+    ["Circuit breaker + validated fallback", "Trip the breaker on sustained errors, not single ones, and route to a fallback decided in advance and eval-tested, such as the same model on another platform or region. Alert when it switches."],
+    ["Exponential backoff with full jitter", "Retry delays grow each attempt and are randomized, so many workers don't retry in synchronized waves. Honor retry-after and cap attempts with a retry budget."]
+  ],
+  "4.1": [
+    ["Layered evaluation", "Check anything objectively checkable (schema, arithmetic, exact values) in code: exact, cheap and reproducible. Use an LLM judge only for subjective qualities such as tone, with a calibrated rubric."],
+    ["Drift loop", "Offline evals measure a frozen distribution. Sample live traffic by segment, cluster the failures, and turn new failure patterns into golden-set cases so the gate keeps up with production."]
+  ],
+  "4.2": [
+    ["Representative golden set", "Build it from real traffic, stratified by slice with edge cases, labeled by subject-matter experts to a rubric, and versioned. A synthetic happy-path set produces high scores that don't predict production."],
+    ["Release gate order", "Offline golden-set eval with per-slice thresholds → shadow mode (runs on live traffic, outputs not shown) → canary (small share of traffic, automatic rollback) → full rollout. Each gate exposes more users only after the previous one passes."]
+  ],
+  "4.4": [
+    ["pass@k vs. pass^k", "pass@k = chance that at least one of k attempts succeeds = 1 − (1 − p)^k. It measures capability and climbs toward 1 as k grows. pass^k = chance that all k attempts succeed = p^k. It measures reliability and falls toward 0 as k grows. Per-trial p = 0.86: pass@5 ≈ 0.9999, pass^5 ≈ 0.47. “Consistent for every customer” is a pass^k requirement."],
+    ["Run-to-run variance", "Rerun the same configuration to see how much the score moves on its own. A difference smaller than that noise isn't a result: use several trials per case, paired comparison and confidence intervals."]
+  ],
+  "4.6": [
+    ["Cache TTL vs. request gap", "The default cache lifetime is 5 minutes, refreshed on each hit. If requests for a prefix arrive more than 5 minutes apart, every call writes and none reads. The 1-hour TTL costs more per write but turns those calls into reads. Check cache_read_input_tokens vs. cache_creation_input_tokens."],
+    ["Message Batches", "About 50% cheaper, asynchronous, results within 24 hours. Right for offline evals and backfills; wrong for interactive latency targets."]
+  ],
+  "5.1": [
+    ["Tool annotations are hints", "MCP tool annotations (e.g. read-only, destructive) are declared by the server itself and enforce nothing. Base approval on a host-side allowlist of vetted servers, with human approval for the rest."]
+  ],
+  "5.2": [
+    ["Structural vs. advisory controls", "System-prompt warnings, delimiters and model choice are helpful layers, not boundaries. Boundaries are enforced in code: remove dangerous tools from agents that read untrusted content, allowlist recipients inside the tool, allowlist egress, and require approval for irreversible external actions."],
+    ["Third-party Skills supply chain", "Skills can bundle executable scripts. Allow only reviewed, version-pinned Skills from an internal registry, and run them in sandboxes with no egress or ambient secrets."]
+  ],
+  "5.4": [
+    ["Approval fatigue", "Gating every action trains reviewers to rubber-stamp (approvals in under 2 seconds). Gate only irreversible or externally visible actions, with value thresholds, and auto-approve read-only and reversible ones."]
+  ],
+  "5.5": [
+    ["Audit-grade logging", "Append-only, tamper-evident records kept for the mandated period, complete enough to reconstruct a decision (who, which tool calls, approver, model and prompt version), and redacted so the log isn't itself a privacy risk."],
+    ["PII tokenization at a gateway", "Replace identifiers with typed placeholders (e.g. <CARD_1>) before inference and logging, and re-hydrate only in authorized systems. The model keeps the meaning without seeing raw values."],
+    ["ZDR scope", "Zero data retention applies to eligible features only. Anything that stores data by design needs its own check, and ZDR never answers where processing happens (residency)."]
+  ],
+  "6.1": [
+    ["Project phase gates", "Discovery → design → build → evaluate → pilot → launch. A missing requirement the design can't support goes back to discovery and design; latency tuning, judge calibration and reliability fixes stay in their own phase."],
+    ["Communicating probabilistic performance", "Give the measured rate on named data (e.g. 96% agreement on 1,200 cases), the controls that contain errors, and how it is monitored. Never a binary “it's accurate”."]
+  ],
+  "6.2": [
+    ["Decide before you build", "A binding constraint that changes the surface, runtime or logging design (e.g. residency) is resolved with its owner and recorded in the ADR before the build starts."],
+    ["Reversal trigger", "A measurable threshold (e.g. cost per claim > $0.40 for 2 weeks) with a named owner that reopens the decision. “Revisit if needed” never triggers."]
+  ],
+  "7.2": [
+    ["Hook events", "PreToolUse runs before a tool call and can block it (e.g. edits under environments/prod/**). PostToolUse runs after it completes, for formatters, checks and logging. Hooks run deterministically; CLAUDE.md is guidance the model can miss."]
+  ],
+  "7.3": [
+    ["Ownership controls", "A named code owner approves every AI-generated change, diffs stay small enough to review, and Claude can assist the review. Passing tests is not ownership."]
+  ]
+};
+
 const CARDS = [
   { id: "FC01", domain: "D3", front: "Your agent host loads 380 tool schemas from 14 MCP servers every turn and tool-selection accuracy fell to 71%. What is the architectural fix?",
     spec: "Progressive discovery: expose a namespaced tool index / search tool and load full schemas only when a tool group is needed.", rule: "Context is a budget — load capability by reference, not by default.", trap: "“Use a bigger context window” — the confusion between overlapping tools remains." },
@@ -4324,7 +4435,7 @@ const DIAGRAMS = [
     const d = PLAN[di], sk = daySkills(d), qs = dayQuestions(d), extra = extraIds(d);
     const ti = (type) => d.tasks.findIndex((t) => t.studyTarget.type === type);
     const tiles = [];
-    if (sk.length) tiles.push('<button class="need" data-action="study" data-day="' + di + '" data-task="' + ti("domain") + '"><span class="need-h"><span class="kind" style="--k:var(--cobalt)">READ</span>Skills to know</span><span class="need-chips">' + sk.map((s) => '<span class="ichip sk" style="--c:' + DOM[SKILL[s].domain].color + '" title="' + esc(SKILL[s].name) + '">' + s + "</span>").join("") + '</span><span class="need-sub">' + sk.map((s) => esc(SKILL[s].name)).slice(0, 3).join(" · ") + (sk.length > 3 ? " · +" + (sk.length - 3) + " more" : "") + "</span></button>");
+    if (sk.length) tiles.push('<button class="need" data-action="study" data-day="' + di + '" data-task="' + ti("domain") + '"><span class="need-h"><span class="kind" style="--k:var(--cobalt)">READ</span>Skills to know</span><span class="need-chips">' + sk.map((s) => '<span class="ichip sk" style="--c:' + DOM[SKILL[s].domain].color + '" title="' + esc(SKILL[s].name) + '">' + s + "</span>").join("") + '</span><span class="need-sub">' + sk.map((s) => esc(SKILL[s].name)).slice(0, 3).join(" · ") + (sk.length > 3 ? " · +" + (sk.length - 3) + " more" : "") + (sk.reduce((a, s) => a + (CONCEPTS[s] || []).length, 0) ? " · " + sk.reduce((a, s) => a + (CONCEPTS[s] || []).length, 0) + " key concepts" : "") + "</span></button>");
     if (qs.length) { const ok = qs.filter((q) => qStatus(q) === "ok").length, done = qs.filter((q) => S.examAnswers[q]).length; tiles.push('<button class="need" data-action="study" data-day="' + di + '" data-task="' + d.tasks.findIndex((t) => t.studyTarget.questionIds) + '"><span class="need-h"><span class="kind" style="--k:var(--rust)">SOLVE</span>Required questions · ' + done + "/" + qs.length + '</span><span class="need-chips">' + qs.map((q) => qChip(q)).join("") + '</span><span class="need-sub">' + (done === qs.length ? ok + "/" + qs.length + " correct" : "Only these " + qs.length + " — not the whole domain") + "</span></button>"); }
     else { const px = d.tasks.findIndex((t) => t.studyTarget.type === "exam"); if (px >= 0) tiles.push('<button class="need" data-action="study" data-day="' + di + '" data-task="' + px + '"><span class="need-h"><span class="kind" style="--k:var(--rust)">SIMULATE</span>Timed simulation</span><span class="need-chips"><span class="ichip">' + FORMS.full.n + " items · " + mmss(formTotal("full")) + '</span></span><span class="need-sub">Pass bar 720 · Sprint form if short on time</span></button>'); }
     const fx = ti("flashcards");
@@ -4406,7 +4517,7 @@ const DIAGRAMS = [
     const m = (t) => !q || t.toLowerCase().includes(q);
     let shown = 0;
     const html = list.map((d) => {
-      const skills = d.skills.filter((s) => m(s.id + " " + s.name + " " + s.desc));
+      const skills = d.skills.filter((s) => m(s.id + " " + s.name + " " + s.desc + " " + (CONCEPTS[s.id] || []).flat().join(" ")));
       const rules = d.rules.filter(m), traps = d.traps.filter(m);
       const headMatch = q && m(d.id + " " + d.name + " " + d.focus);
       if (q && !skills.length && !rules.length && !traps.length && !headMatch) return "";
@@ -4424,7 +4535,7 @@ const DIAGRAMS = [
         '<button class="dhead" data-action="toggle-domain" data-dom="' + d.id + '" aria-expanded="' + open + '"><span class="did">' + d.id + '</span><span class="dname"><b>' + hl(d.name, q) + "</b><small>" + hl(d.focus, q) + '</small></span><span class="dweight"><b>' + d.weight + "%</b><small>" + d.skills.length + ' skills</small></span><span class="dbadges">' + dayBadge + accBadge + cardBadge + '</span><span class="chev">' + (open ? "−" : "+") + "</span></button>" +
         '<div class="dbody"><div class="sec-label">Study Schedule</div><div class="sched-row">' + dd.map((di) => dayChip(di, false) + '<span class="sched-title">' + esc(PLAN[di].short) + "</span>").join("") + "</div>" +
         '<div class="sec-label">Assessed Skills · ' + showSkills.length + (q ? " match" : "") + '</div><div class="skills">' +
-        showSkills.map((sk) => '<div class="skill' + (UI.domain.highlight.includes(sk.id) ? " hl" : "") + '" data-skill="' + sk.id + '"><span class="sid">' + sk.id + "</span><b>" + hl(sk.name, q) + "</b><p>" + hl(sk.desc, q) + '</p><div class="skill-days">' + skillDays(sk.id).map((o) => dayChip(o.di, o.review)).join("") + "</div></div>").join("") + "</div>" +
+        showSkills.map((sk) => '<div class="skill' + (UI.domain.highlight.includes(sk.id) ? " hl" : "") + '" data-skill="' + sk.id + '"><span class="sid">' + sk.id + "</span><b>" + hl(sk.name, q) + "</b><p>" + hl(sk.desc, q) + "</p>" + (CONCEPTS[sk.id] ? '<div class="concepts"><span class="concepts-h">Key concepts · ' + CONCEPTS[sk.id].length + "</span><dl>" + CONCEPTS[sk.id].map(([t, dd]) => "<dt>" + hl(t, q) + "</dt><dd>" + hl(dd, q) + "</dd>").join("") + "</dl></div>" : "") + '<div class="skill-days">' + skillDays(sk.id).map((o) => dayChip(o.di, o.review)).join("") + "</div></div>").join("") + "</div>" +
         '<div class="two"><div><div class="sec-label cobalt">Architect Decision Rules</div><ol class="rules">' + (showRules.length ? showRules.map((r) => "<li>" + hl(r, q) + "</li>").join("") : '<li class="small">No matching rules</li>') + '</ol></div><div><div class="sec-label rust">High-Frequency Exam Traps</div><ul class="traps">' + (showTraps.length ? showTraps.map((t) => "<li>" + hl(t, q) + "</li>").join("") : '<li class="small">No matching traps</li>') + "</ul></div></div>" +
         '<div class="dlinks"><button class="btn btn-cobalt" data-action="route" data-target="' + enc({ type: "schematic", diagramId: d.lab.diagramId, signalFlow: true, blindRecall: false, nodeId: d.lab.nodeId }) + '">Architecture Lab → Blueprint ' + d.lab.diagramId + " · " + esc(labN.label) + "</button>" +
         '<button class="btn" data-action="route" data-target="' + enc({ type: "flashcards", filter: d.id }) + '">Flashcards · ' + d.id + " (" + s.cardsTotal + ")</button>" +
