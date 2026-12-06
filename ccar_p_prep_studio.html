@@ -5282,12 +5282,21 @@ const DIAGRAMS = [
     setTimeout(() => { const b = $("#docView .btn-ink"); if (b) b.focus(); }, 0);
   }
   function closeDoc() { $("#docView").hidden = true; document.body.classList.remove("doc-open"); UI.doc = null; }
+  /* Print from a separate tab so the app page itself never goes through the
+     print dialog (printing the live page could leave it unresponsive). */
   function printDoc() {
-    const prev = document.title;
-    document.title = DOC_TITLES[UI.doc] || prev;
-    const restore = () => { document.title = prev; window.removeEventListener("afterprint", restore); };
-    window.addEventListener("afterprint", restore);
-    window.print();
+    const title = DOC_TITLES[UI.doc] || document.title;
+    const w = window.open("", "_blank");
+    if (!w) { toast("Pop-up blocked. Allow pop-ups for this site to download the PDF."); return; }
+    const font = document.querySelector('link[href*="fonts.googleapis"]');
+    w.document.open();
+    w.document.write('<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>' + esc(title) + "</title>" + (font ? font.outerHTML : "") +
+      "<style>" + document.querySelector("style").textContent + '</style><style>body{background:var(--paper)}#docView{padding:0 16px 40px}.docview-note{color:var(--ink-2)}</style></head>' +
+      '<body class="doc-open"><div id="docView"><div class="docview-bar"><span class="eyebrow">' + esc(title) + '</span><button class="btn btn-ink" onclick="print()">Print / Save as PDF</button><button class="btn" onclick="close()">Close tab</button></div>' +
+      '<div class="docview-note">In the print dialog, choose “Save as PDF” as the destination. Close this tab when you are done.</div>' +
+      '<div class="docview-sheet">' + $("#docSheet").innerHTML + "</div></div>" +
+      '<script>window.addEventListener("load", function () { (document.fonts ? document.fonts.ready : Promise.resolve()).then(function () { setTimeout(function () { print(); }, 250); }); });<\/script></body></html>');
+    w.document.close();
   }
 
   /* ---------- toast ---------- */
